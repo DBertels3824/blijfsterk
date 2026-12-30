@@ -88,3 +88,48 @@ h1, h2, h3 {
     grid-template-columns: 1fr;
   }
 }
+
+/* Startpagina: het hart uit het logo naast "Blijf Sterk." in de kop.
+   Het hart is ook een kettlebell: het tilt zichzelf één keer op en klopt daarna rustig.
+   Wie in zijn apparaat "minder beweging" heeft aangezet, ziet het stilstaan. */
+.bs-hart {
+  display: inline-block;
+  height: 1.05em;
+  width: 0.99em;
+  margin-right: 0.2em;
+  vertical-align: -0.14em;
+  background: url("/logo.png") left center / auto 100% no-repeat;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 0.06em 0.12em rgba(232, 93, 0, 0.3));
+}
+.bs-streep {
+  background: linear-gradient(90deg, #ffbe0a, #ff8601) left 92% / 100% 0.14em no-repeat;
+  padding-bottom: 0.04em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bs-hart {
+    animation:
+      bs-til 1.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both,
+      bs-hartslag 5s ease-in-out 2.6s infinite;
+  }
+  .bs-streep {
+    animation: bs-streep 0.9s ease-out 1.5s both;
+  }
+}
+@keyframes bs-til {
+  0% { opacity: 0; transform: translateY(0.45em) scale(0.6); }
+  25% { opacity: 1; transform: translateY(0.12em) scale(1); }
+  55% { transform: translateY(-0.34em) scale(1.1) rotate(-6deg); }
+  72% { transform: translateY(-0.34em) scale(1.1) rotate(4deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+@keyframes bs-hartslag {
+  0%, 30%, 100% { transform: scale(1); }
+  7% { transform: scale(1.16); }
+  14% { transform: scale(1); }
+  21% { transform: scale(1.1); }
+}
+@keyframes bs-streep {
+  from { background-size: 0% 0.14em; }
+  to { background-size: 100% 0.14em; }
+}
