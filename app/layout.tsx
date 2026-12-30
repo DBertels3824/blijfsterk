@@ -7,6 +7,7 @@ import ServiceWorkerRegistratie from "./components/ServiceWorkerRegistratie";
 import CoachWidget from "./components/CoachWidget";
 import TekstgrootteWrapper from "./components/TekstgrootteWrapper";
 import PaginaAchtergrond from "./components/PaginaAchtergrond";
+import { COACH_ZICHTBAAR } from "@/lib/site-stand";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -20,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Blijf Sterk",
-  description: "Kracht opbouwen na je 55e — persoonlijke coaching, trainers en voedingsadvies.",
+  description: "Sterk blijven na je 55e: rustige oefeningen voor thuis, een weekschema en artikelen. Gratis en zonder account.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icons/favicon-32.png",
@@ -83,20 +84,25 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                   Sterk, beweeglijk en zelfstandig blijven — op elke leeftijd.
                 </p>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 15.5 }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 16 }}>
                 <span style={{ fontWeight: 700, color: "#2B1B0E", marginBottom: 2 }}>Blijf Sterk</span>
-                <Link href="/hoe-het-werkt" style={{ color: "#2B1B0E" }}>Hoe het werkt</Link>
-                <Link href="/voor-wie" style={{ color: "#2B1B0E" }}>Voor wie is dit</Link>
-                <Link href="/waarom-krachttraining" style={{ color: "#2B1B0E" }}>Waarom krachttraining</Link>
-                <Link href="/login" style={{ color: "#2B1B0E" }}>Inloggen</Link>
+                <Link href="/oefeningen" style={{ color: "#2B1B0E" }}>Thuis trainen</Link>
+                <Link href="/oefeningen/schema" style={{ color: "#2B1B0E" }}>Weekschema</Link>
+                <Link href="/artikelen" style={{ color: "#2B1B0E" }}>Artikelen</Link>
+                <Link href="/winkel" style={{ color: "#2B1B0E" }}>Winkel</Link>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 15.5 }}>
-                <span style={{ fontWeight: 700, color: "#2B1B0E", marginBottom: 2 }}>Contact</span>
-                <span style={{ color: "#2B1B0E" }}>info@blijfsterk.nl</span>
-                <Link href="/hulp" style={{ color: "#2B1B0E" }}>Hulp nodig? Chat met ons</Link>
-                <Link href="/voorwaarden/gebruikers" style={{ color: "#2B1B0E", marginTop: 8 }}>Voorwaarden gebruikers</Link>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 16 }}>
+                <span style={{ fontWeight: 700, color: "#2B1B0E", marginBottom: 2 }}>Voor trainers</span>
+                <Link href="/word-partner" style={{ color: "#2B1B0E" }}>Voor trainers</Link>
+                <Link href="/login" style={{ color: "#2B1B0E" }}>Inloggen voor trainers</Link>
                 <Link href="/voorwaarden/trainers" style={{ color: "#2B1B0E" }}>Voorwaarden trainers</Link>
                 <Link href="/voorwaarden/sportscholen" style={{ color: "#2B1B0E" }}>Voorwaarden sportscholen</Link>
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 16 }}>
+                <span style={{ fontWeight: 700, color: "#2B1B0E", marginBottom: 2 }}>Hulp en contact</span>
+                <Link href="/hulp" style={{ color: "#2B1B0E" }}>Hulp nodig? Chat met ons</Link>
+                <span style={{ color: "#2B1B0E" }}>info@blijfsterk.nl</span>
+                <Link href="/voorwaarden/gebruikers" style={{ color: "#2B1B0E" }}>Voorwaarden</Link>
                 <Link href="/privacy" style={{ color: "#2B1B0E" }}>Privacyverklaring</Link>
               </div>
             </div>
@@ -111,7 +117,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
 
-        <CoachWidget />
+        {/* De virtuele coach is verborgen op de open site (zie lib/site-stand.ts). */}
+        {COACH_ZICHTBAAR && <CoachWidget />}
         </TekstgrootteWrapper>
       </body>
     </html>

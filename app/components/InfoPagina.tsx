@@ -3,8 +3,8 @@ import type { CSSProperties, ReactNode } from "react";
 
 // Vaste opbouw voor de informatiepagina's (Waarom krachttraining, Voor wie is dit,
 // Hoe het werkt): terugknop naar de homepage, kop, inhoud, en onderaan altijd
-// dezelfde "Deelnemen is gratis"-band. Zo voelen ze als één geheel en kan een
-// bezoeker overal verder.
+// dezelfde band met één knop naar de oefeningen. Zo voelen ze als één geheel en
+// kan een bezoeker overal verder. (Open site: geen knop meer naar inloggen.)
 const btnPrimary: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
@@ -49,6 +49,8 @@ export default function InfoPagina({
   children,
   ctaTitel,
   ctaTekst,
+  terugHref = "/",
+  terugLabel = "← Terug naar de homepage",
 }: {
   label: string;
   titel: string;
@@ -56,13 +58,15 @@ export default function InfoPagina({
   children: ReactNode;
   ctaTitel: string;
   ctaTekst: string;
+  terugHref?: string;
+  terugLabel?: string;
 }) {
   return (
     <div>
       <section style={{ maxWidth: 880, margin: "0 auto", padding: "24px 24px 40px", textAlign: "center" }}>
         <div style={{ textAlign: "left", marginBottom: 24 }}>
-          <Link href="/" style={{ fontSize: 16, fontWeight: 700, color: "#B34500", textDecoration: "none" }}>
-            ← Terug naar de homepage
+          <Link href={terugHref} style={{ display: "inline-block", padding: "8px 0", fontSize: 16, fontWeight: 700, color: "#B34500", textDecoration: "none" }}>
+            {terugLabel}
           </Link>
         </div>
         <span
@@ -94,11 +98,8 @@ export default function InfoPagina({
           <h2 style={{ fontSize: 26, color: "#3A1E00", margin: 0 }}>{ctaTitel}</h2>
           <p style={{ marginTop: 10, fontSize: 16, color: "#4A2C00" }}>{ctaTekst}</p>
           <div style={{ display: "flex", gap: 14, justifyContent: "center", flexWrap: "wrap", marginTop: 22 }}>
-            <Link href="/login" style={{ ...btnPrimary, background: "#2B1B0E", color: "#FFFFFF", boxShadow: "none" }}>
-              Deelnemen is gratis
-            </Link>
-            <Link href="/" style={{ ...btnSecondary, background: "rgba(255,255,255,0.7)", border: "2px solid rgba(58,30,0,0.15)", color: "#3A1E00" }}>
-              Naar de homepage
+            <Link href="/oefeningen" style={{ ...btnPrimary, background: "#2B1B0E", color: "#FFFFFF", boxShadow: "none" }}>
+              Bekijk de oefeningen
             </Link>
           </div>
         </div>

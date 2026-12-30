@@ -79,7 +79,9 @@ Naam overal: "Dirk, je virtuele coach". Geen medische claims in publieke teksten
 Uitgewerkt in `claude/`. Hier alleen de kern.
 - **Virtuele coach en de ladder** (`claude/voorstel-virtuele-coach-sessies.md`, details in `…-uitgebreid.md`): coach laat leden op afspraak oefenen, persoonlijk en opbeurend, en houdt bij wat ze doen. Doel: basis thuis **zonder gewichten**, daarna trainen met anderen. Ladder: basis thuis → online groepsles met trainer → zaal of trainer aan huis → groepje van 3–5 bij een lid thuis. De coach dringt nooit aan. Betalers: lid, partner (€35), zorgverzekeraar (alleen totalen, nooit per persoon), kinderen als cadeau (account blijft van de ouder). App Store: eerst web-app goed inrichten, winkel-app pas na de proeven. Proef A: online groep, één founding-partner-trainer, 6–8 mensen, 4 weken, zonder bouwen. Proef B: coach fase 0, tien testers, 4 weken, zodra de basisset zonder gewichten klaar is.
 - **Proef zonder account** (`claude/voorstel-proef-zonder-account.md`): advies is beginnen met fase 0, alleen een regio-formulier in één pilotregio.
-- **Beslissingen die Dirk nog moet nemen:** zie sectie 8 van het korte coach-voorstel en sectie 9 van het proef-voorstel. Vraag er niet naar tenzij het ter zake doet.
+- **Blijf Sterk 2.0** (`claude/concept-blijfsterk-2.md`, 16 dec 2026): heroverweging van het hele model. Kern: één pagina "Vandaag" met een dagelijkse sessie, affiliate alleen als service, geld van organisaties en van leden (groepsles, jaarkaart), trainers eerst als gratis ambassadeur, echte mensen filmen, weinig agents. Begint met fase 0: vier weken gesprekken zonder bouwen. **Dirk heeft nog niet beslist.** Tot dan gelden de vaste regels hierboven. Onderbouwing: `reports/Blijf Sterk verdienmodel met affiliate.md`; kritiek van negen rollen: `claude/panel-2026-12/`. Samenvatting in slides: `blijfsterk-2-concept.pptx` (24 slides, los in de projectmap).
+- **Blijf Sterk klein beginnen** (`claude/concept-blijfsterk-klein.md`, 30 dec 2026): nieuwste richting van Dirk, kleiner dan 2.0. Open site zonder inlog voor bezoekers, thuis trainen (alle oefeningen open, eerst foto's met virtuele personages), brede webshop met affiliate, geen virtuele coach, Dirk geeft later zelf training (na certificaat), en op verzoek een trainer zoeken: agent zoekt en stelt de mail op, klant kiest uit hooguit 3 trainers, na twee weken de vraag of ze verder gaan, dan factuur naar de trainer. Matchvergoeding per klant: € 17,50 via Mollie als de trainer de kennismaking aanneemt, € 50 als beiden verder gaan. In Amersfoort en omgeving staat Dirk zelf als een van de drie. **Nog niets gebouwd.** Tot Dirk definitief kiest gelden de vaste regels hierboven.
+- **Beslissingen die Dirk nog moet nemen:** zie hoofdstuk 14 van het concept 2.0, sectie 8 van het korte coach-voorstel en sectie 9 van het proef-voorstel. Vraag er niet naar tenzij het ter zake doet.
 
 ## Documenten in `claude/`
 - `partnerplan-trainers-sponsors.md` — verdienmodel, toetsing, matchflow, werving.
@@ -89,6 +91,12 @@ Uitgewerkt in `claude/`. Hier alleen de kern.
 - `voorstel-virtuele-coach-sessies.md` (kort) en `…-uitgebreid.md`; `voorstel-proef-zonder-account.md`.
 - `status.md` — sessielogboek tot 5 nov 2026 (archief).
 - Los in de projectmap: `blijfsterk-coach-ontwerp.pptx` (15 slides, nog niet door Dirk bekeken).
+
+## Open site: stap 1 van "klein beginnen" (30 dec 2026, lokaal gebouwd, nog niet gepusht)
+- **Gebouwd:** startpagina voor bezoekers zonder account; `/oefeningen` en `/oefeningen/schema` open zonder inlog ("laatst gedaan" en afvinken alleen nog voor wie ingelogd is); artikelen op `/artikelen` en `/artikelen/[slug]` (bron: `lib/artikelen.ts`, `concept: true` staat nooit live); menu en voettekst: Thuis trainen, Artikelen, Winkel, Voor trainers, Hulp, Inloggen voor trainers.
+- **Verborgen, niet verwijderd:** de coach (`COACH_ZICHTBAAR` in `lib/site-stand.ts`; `/api/coach` bestaat nog), dashboard en intake van gebruikers (uit het menu), `/voor-wie` en `/hoe-het-werkt` (nergens meer gelinkt, tekst is verouderd), de helper-knop op `/login`.
+- Dit vervangt de vaste regel "oefeningen staan achter login".
+- **Nog doen:** `/word-partner`, de voorwaarden en `lib/klantenservice-kennis.ts` noemen nog de oude prijzen (€25 en €35): aanpassen bij stap 3. `/waarom-krachttraining` bevat stellige gezondheidsuitspraken: laten nalopen. Daarna stap 2 (webshop met affiliate), nieuwsbrief, stap 3 (zoek een trainer), stap 4 (trainingen van Dirk).
 
 ## Openstaand (stand 11 nov 2026)
 **Eerst, voor het platform echt draait**

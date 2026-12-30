@@ -161,14 +161,16 @@ export default function LoginPage() {
   const isHelper = modus === 'helper';
   const isRegistreren = modus === 'registreren' || isHelper;
 
-  let kop = 'Welkom terug';
-  let subkop = 'Log in om verder te gaan met je training.';
+  // Open site: inloggen is er alleen nog voor trainers en andere partners.
+  // Bezoekers hebben geen account nodig (zie de regel onder de kop).
+  let kop = 'Inloggen voor trainers';
+  let subkop = 'Voor trainers en andere partners van Blijf Sterk.';
   if (isHelper) {
     kop = 'Samen beginnen';
     subkop = 'Je maakt een gratis account aan voor je vader of moeder. Het account is van hen; jij helpt alleen met de eerste stap.';
   } else if (isRegistreren) {
     kop = 'Account aanmaken';
-    subkop = 'Maak een gratis account aan om te beginnen.';
+    subkop = 'Voor trainers en andere partners die zijn toegelaten. Gebruik het e-mailadres van je aanmelding.';
   }
 
   return (
@@ -177,6 +179,12 @@ export default function LoginPage() {
 
         <h1 style={{ fontSize: 27, textAlign: 'center', margin: 0 }}>{kop}</h1>
         <p style={{ textAlign: 'center', color: '#6F5A48', marginTop: 10, fontSize: 15, lineHeight: 1.55 }}>{subkop}</p>
+        {!isHelper && (
+          <p style={{ textAlign: 'center', color: '#6F5A48', marginTop: 8, fontSize: 15, lineHeight: 1.55 }}>
+            Wil je thuis trainen? Daar heb je geen account voor nodig.{' '}
+            <Link href="/oefeningen" style={{ color: '#B34500', fontWeight: 700 }}>Naar de oefeningen</Link>
+          </p>
+        )}
 
         {/* duidelijke tabs — geen verwarring meer tussen inloggen en registreren */}
         <div style={{ display: 'flex', gap: 8, marginTop: 22, background: '#FFF1DC', borderRadius: 999, padding: 4 }}>
@@ -321,11 +329,8 @@ export default function LoginPage() {
           )}
 
           {/* Twee rustige hulpknoppen. Wie zelf wil beginnen, kan ze gewoon negeren. */}
-          {!isHelper && (
-            <button type="button" onClick={() => wisselModus('helper')} style={knopSecundair}>
-              Ik help mijn vader of moeder
-            </button>
-          )}
+          {/* Verborgen op de open site: "Ik help mijn vader of moeder". Bezoekers maken
+              geen account meer aan. De helper-stand zelf bestaat nog (/login?helper=1). */}
           {isHelper && (
             <button type="button" onClick={() => wisselModus('registreren')} style={knopSecundair}>
               Toch een account voor mijzelf
