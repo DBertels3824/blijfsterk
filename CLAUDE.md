@@ -8,7 +8,7 @@ Blijf Sterk is een platform voor 55-plussers die thuis sterk willen blijven.
 Gratis voor gebruikers. Dirk (de eigenaar) is ook "Dirk, je virtuele coach" in de app.
 Inkomsten komen van trainers, sportscholen en sponsors.
 
-Live: https://blijfsterk.vercel.app. Domein `blijfsterk.nl` is op 15 okt in Vercel gezet (hoofdsite `https://www.blijfsterk.nl`, DNS bij Yourhosting). Doorwerking en de omzetting van `vercel.app` in de code zijn nog niet bevestigd.
+Live: https://www.blijfsterk.nl (`blijfsterk.nl` stuurt door; DNS bij Yourhosting, werking bevestigd op 30 dec 2026). Het oude adres https://blijfsterk.vercel.app werkt ook nog. In de code is `vercel.app` omgezet (30 dec).
 
 ## Stack
 - Next.js (App Router, TypeScript), mappen `app/` en `lib/`. **Dit is een nieuwere Next.js dan je kent:** lees de relevante gids in `node_modules/next/dist/docs/` vóór je code schrijft (zie `AGENTS.md`).
@@ -100,10 +100,10 @@ Uitgewerkt in `claude/`. Hier alleen de kern.
 
 ## Openstaand (stand 11 nov 2026)
 **Eerst, voor het platform echt draait**
-- Commit + push van alle openstaande wijzigingen (o.a. `/api/coach`-afscherming); daarna controleren: `curl -X POST https://blijfsterk.vercel.app/api/coach` zonder token moet 401 geven en de coach moet nog antwoorden.
+- Commit + push van alle openstaande wijzigingen (o.a. `/api/coach`-afscherming); daarna controleren: `curl -X POST https://www.blijfsterk.nl/api/coach` zonder token moet 401 geven en de coach moet nog antwoorden.
 - Mollie-account + `MOLLIE_API_KEY` in Vercel + redeploy; testen met testsleutel (aanmelden → betalen → partner zichtbaar).
 - Resend instellen (account, `hulp.blijfsterk.nl`, DNS, webhook `email.received`, `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET`, `MAIL_VAN`). Stappen: `claude/klantenservice-agent.md`.
-- Domein: DNS-doorwerking controleren (`Resolve-DnsName blijfsterk.nl -Type A -Server 8.8.8.8` moet `216.198.79.1` geven), in Vercel Refresh, test-mail van/naar `info@blijfsterk.nl`. Daarna `vercel.app` vervangen in code (o.a. `SITE` in `scripts/maak-uitnodigingslinks.mjs`), `HULP_EMAIL` in `lib/admin.ts` omzetten, en Supabase Site URL + Redirect URLs aanpassen (Dirk).
+- Domein: werkt. Nog doen: test-mail van/naar `info@blijfsterk.nl`, `HULP_EMAIL` in `lib/admin.ts` omzetten, en Supabase Site URL + Redirect URLs aanpassen naar `https://www.blijfsterk.nl` (Dirk).
 - `push_subscriptions` aanmaken als die er nog niet is; daarna `/admin/gezondheid` bouwen (monitoring).
 - De 7 proefpartners in `trainers` op onzichtbaar zetten vóór matching opengaat.
 
