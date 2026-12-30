@@ -74,6 +74,7 @@ export default function Home() {
           <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: "#B34500" }}>Voor iedereen van 55 jaar en ouder</p>
           <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.015em" }}>
             Blijf de baas over je eigen dag.
+            <span style={{ display: "block", color: "#2B1B0E" }}>Blijf Sterk.</span>
           </h1>
           <p style={{ fontSize: "clamp(18px, 2.1vw, 21px)", color: "#4A3624", margin: "20px auto 0", maxWidth: 900, lineHeight: 1.55 }}>
             Sterke spieren heb je elke dag nodig. Voor de trap, de boodschappen, de tuin en een stevige stap op
