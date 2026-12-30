@@ -17,7 +17,7 @@ import { createClient } from '@supabase/supabase-js';
 
 const ADMIN_EMAIL = 'dick.bertels@interim-share.nl';
 const DOEL = 'trainers-mailing.csv';
-const SITE = 'https://blijfsterk.vercel.app'; // later: https://blijfsterk.nl
+const SITE = 'https://www.blijfsterk.nl';
 
 const arg = (naam, standaard) => {
   const a = process.argv.find((x) => x.startsWith(`--${naam}=`));

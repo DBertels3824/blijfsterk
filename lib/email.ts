@@ -9,12 +9,12 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 //  RESEND_WEBHOOK_SECRET   handtekeningsleutel van de webhook voor inkomende mail (begint met whsec_)
 //  MAIL_VAN                afzender, bijvoorbeeld: Blijf Sterk <hulp@hulp.blijfsterk.nl>
 //  MAIL_MAX_UIT_PER_DAG    maximaal aantal uitgaande mails per dag (standaard 100)
-//  NEXT_PUBLIC_SITE_URL    adres van de site in mails (standaard blijfsterk.vercel.app)
+//  NEXT_PUBLIC_SITE_URL    adres van de site in mails (standaard www.blijfsterk.nl)
 // Ontbreekt een sleutel, dan verstuurt deze module niets en schrijft hij dat in het logboek.
 
 const RESEND = 'https://api.resend.com';
 
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://blijfsterk.vercel.app';
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.blijfsterk.nl';
 
 export type MailSoort = 'klantenservice' | 'uitnodiging' | 'melding' | 'overig';
 
