@@ -52,6 +52,17 @@ const kaartTekst: CSSProperties = {
   margin: "10px 0 0",
 };
 
+// Waar je sterk voor wilt zijn. Bewust zonder medische beloftes:
+// we zeggen "stevig staan", niet "minder vallen".
+const HERO_PUNTEN = [
+  { kop: "Stevig op je benen", tekst: "Zeker lopen. Ook op een natte stoep, een losse tegel of een donkere trap." },
+  { kop: "Zelf de boodschappen", tekst: "Twee volle tassen dragen en de trap op, zonder halverwege te stoppen." },
+  { kop: "Makkelijk opstaan", tekst: "Uit een lage stoel, uit bed, uit de auto. Zonder je ergens aan op te trekken." },
+  { kop: "Klussen in huis en tuin", tekst: "Het trapje op, de heg knippen, een zak potgrond tillen. Gewoon zelf." },
+  { kop: "De kleinkinderen bijhouden", tekst: "Optillen, op de grond spelen. En daarna zelf weer makkelijk opstaan." },
+  { kop: "Eropuit blijven gaan", tekst: "Wandelen, fietsen, op reis. En er de dag erna weer zin in hebben." },
+];
+
 export default function Home() {
   return (
     <div>
@@ -59,23 +70,40 @@ export default function Home() {
 
       {/* HERO */}
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "48px 24px 56px" }}>
-        <div style={{ maxWidth: 720, margin: "0 auto 36px", textAlign: "center" }}>
+        <div style={{ margin: "0 auto 32px", textAlign: "center" }}>
           <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: "#B34500" }}>Voor iedereen van 55 jaar en ouder</p>
-          <h1 style={{ fontSize: "clamp(32px, 5.4vw, 52px)", lineHeight: 1.08, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.01em" }}>
-            Wat wil jij over tien jaar nog zelf kunnen?
+          <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.015em" }}>
+            Blijf de baas over je eigen dag.
           </h1>
-          <p style={{ fontSize: 19, color: "#4A3624", margin: "20px auto 0", maxWidth: 580, lineHeight: 1.6 }}>
-            De trap op zonder na te denken. Je kleinkind optillen. Een dag wandelen en er de volgende dag weer
-            zin in hebben. Daar kun je voor trainen. Met iemand naast je gaat dat een stuk makkelijker.
+          <p style={{ fontSize: "clamp(18px, 2.1vw, 21px)", color: "#4A3624", margin: "20px auto 0", maxWidth: 900, lineHeight: 1.55 }}>
+            Sterke spieren heb je elke dag nodig. Voor de trap, de boodschappen, de tuin en een stevige stap op
+            een gladde stoep. Het mooie: sterker worden kan op elke leeftijd. En met een trainer naast je houd
+            je het ook vol.
           </p>
-          <div style={{ marginTop: 28 }}>
-            <Link href="/trainer-zoeken" style={btnPrimary}>Vind een trainer bij jou in de buurt</Link>
-          </div>
-          <p style={{ margin: "14px 0 0", fontSize: 16.5 }}>
-            <Link href="/oefeningen" style={{ color: "#B34500", fontWeight: 700, display: "inline-flex", alignItems: "center", minHeight: 44 }}>
-              Of begin vandaag thuis met de oefeningen →
+
+          <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
+            <Link href="/trainer-zoeken" style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px" }}>
+              Vind een trainer bij jou in de buurt
             </Link>
+            <Link
+              href="/oefeningen"
+              style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px", background: "#FFFFFF", color: "#B34500", border: "2px solid #FF8601", boxShadow: "none" }}
+            >
+              Bekijk de 12 oefeningen voor thuis
+            </Link>
+          </div>
+          <p style={{ margin: "14px 0 0", fontSize: 16, color: "#6F5A48" }}>
+            Trainen met een trainer, alleen of in een groepje. Of thuis beginnen met het weekschema. Allebei zonder account.
           </p>
+
+          <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: "30px 0 0", textAlign: "left" }}>
+            {HERO_PUNTEN.map((p) => (
+              <li key={p.kop} style={{ background: "#FFFFFF", border: "1px solid #F3E4C8", borderRadius: 20, padding: "18px 18px 20px" }}>
+                <strong style={{ display: "block", fontSize: 18, lineHeight: 1.25, color: "#B34500" }}>{p.kop}</strong>
+                <span style={{ display: "block", marginTop: 6, fontSize: 16, lineHeight: 1.5, color: "#4A3624" }}>{p.tekst}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div style={{ position: "relative" }}>

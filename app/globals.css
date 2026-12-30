@@ -71,3 +71,20 @@ h1, h2, h3 {
   div[style*="bs-badge-puls"] { animation: none !important; }
   g[style*="bs-adem"] { animation: none !important; }
 }
+
+/* Startpagina: de zes blokjes bovenaan. Altijd volle rijen: 3 x 2, 2 x 3 of onder elkaar. */
+.bs-hero-punten {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 860px) {
+  .bs-hero-punten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .bs-hero-punten {
+    grid-template-columns: 1fr;
+  }
+}
