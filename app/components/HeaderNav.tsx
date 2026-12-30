@@ -11,6 +11,7 @@ import TekstgrootteKnop from '@/app/components/TekstgrootteKnop';
 // Het dashboard en "Mijn gegevens" van gebruikers staan op de achtergrond: de
 // pagina's bestaan nog, maar staan niet meer in het menu.
 const SITE_LINKS = [
+  { href: '/trainer-zoeken', label: 'Zoek een trainer' },
   { href: '/oefeningen', label: 'Thuis trainen' },
   { href: '/artikelen', label: 'Artikelen' },
   { href: '/winkel', label: 'Winkel' },
@@ -26,6 +27,7 @@ const INLOG_LINK = { href: '/login', label: 'Inloggen voor trainers' };
 const MATCHING_LINK = { href: '/matching', label: 'Matching' };
 
 const ADMIN_LINKS = [
+  { href: '/admin/trainer-aanvragen', label: 'Aanvragen' },
   { href: '/admin/trainers-zoeken', label: 'Trainers zoeken' },
   { href: '/admin/product-interesse', label: 'Interesse' },
   { href: '/admin/aanmeldingen', label: 'Aanmeldingen' },

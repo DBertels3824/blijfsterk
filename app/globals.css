@@ -49,7 +49,7 @@ h1, h2, h3 {
 .bs-nav-toggle {
   display: none;
 }
-@media (max-width: 980px) {
+@media (max-width: 1180px) {
   .bs-nav-desktop {
     display: none !important;
   }

@@ -98,6 +98,12 @@ Uitgewerkt in `claude/`. Hier alleen de kern.
 - Dit vervangt de vaste regel "oefeningen staan achter login".
 - **Nog doen:** `/word-partner`, de voorwaarden en `lib/klantenservice-kennis.ts` noemen nog de oude prijzen (€25 en €35): aanpassen bij stap 3. `/waarom-krachttraining` bevat stellige gezondheidsuitspraken: laten nalopen. Daarna stap 2 (webshop met affiliate), nieuwsbrief, stap 3 (zoek een trainer), stap 4 (trainingen van Dirk).
 
+## Zoek een trainer: eerste deel van stap 3 (30 dec 2026, lokaal gebouwd, nog niet gepusht)
+- **Gebouwd:** `/trainer-zoeken` (uitleg + aanvraagformulier zonder account, `AanvraagFormulier.tsx`), beheerpagina `/admin/trainer-aanvragen` (lijst + stand zetten), keuzes en teksten in `lib/trainer-aanvragen.ts`. Startpagina is omgebouwd: hoofdknop is nu "Vind een trainer bij jou in de buurt", thuis trainen is de tweede keuze. "Zoek een trainer" staat in menu en voettekst; het menu klapt in onder 1180 px.
+- **Tabel `trainer_aanvragen` bestaat** (aangemaakt 30 dec 2026, SQL in `sql/trainer-aanvragen.sql`; met GRANTs en RLS: bezoeker mag alleen toevoegen, alleen de beheerder leest en werkt bij). Het formulier is nog niet met een echte inzending getest.
+- **Alles is handwerk:** er gaat geen mail vanzelf weg (Resend is niet ingesteld). Dirk leest de aanvraag, zoekt en mailt zelf. De site belooft "bericht per e-mail bij elke stap" en "hooguit 3 weken".
+- **Nog niet gebouwd van stap 3:** agent die trainers zoekt en mails opstelt, voorstellen (max 3) per link aan de klant, de vraag na twee weken, betaling via Mollie (€ 17,50 en € 50), nieuwe prijzen op `/word-partner` en in de voorwaarden. Privacyverklaring noemt de aanvragen nog niet (jurist).
+
 ## Openstaand (stand 11 nov 2026)
 **Eerst, voor het platform echt draait**
 - Commit + push van alle openstaande wijzigingen (o.a. `/api/coach`-afscherming); daarna controleren: `curl -X POST https://www.blijfsterk.nl/api/coach` zonder token moet 401 geven en de coach moet nog antwoorden.

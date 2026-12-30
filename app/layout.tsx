@@ -86,6 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </div>
               <div style={{ display: "flex", flexDirection: "column", gap: 10, fontSize: 16 }}>
                 <span style={{ fontWeight: 700, color: "#2B1B0E", marginBottom: 2 }}>Blijf Sterk</span>
+                <Link href="/trainer-zoeken" style={{ color: "#2B1B0E" }}>Zoek een trainer</Link>
                 <Link href="/oefeningen" style={{ color: "#2B1B0E" }}>Thuis trainen</Link>
                 <Link href="/oefeningen/schema" style={{ color: "#2B1B0E" }}>Weekschema</Link>
                 <Link href="/artikelen" style={{ color: "#2B1B0E" }}>Artikelen</Link>
