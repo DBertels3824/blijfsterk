@@ -7,11 +7,19 @@ import { supabase } from '@/lib/supabase';
 import { ADMIN_EMAIL } from '@/lib/admin';
 import TekstgrootteKnop from '@/app/components/TekstgrootteKnop';
 
-const LINKS = [
-  { href: '/dashboard', label: 'Dashboard' },
-  { href: '/oefeningen', label: 'Oefeningen' },
-  { href: '/intake', label: 'Mijn gegevens' },
+// Open site (30 december 2026): iedereen ziet hetzelfde menu, met of zonder account.
+// Het dashboard en "Mijn gegevens" van gebruikers staan op de achtergrond: de
+// pagina's bestaan nog, maar staan niet meer in het menu.
+const SITE_LINKS = [
+  { href: '/oefeningen', label: 'Thuis trainen' },
+  { href: '/artikelen', label: 'Artikelen' },
+  { href: '/winkel', label: 'Winkel' },
+  { href: '/word-partner', label: 'Voor trainers' },
+  { href: '/hulp', label: 'Hulp' },
 ];
+
+// Inloggen is er alleen nog voor trainers en andere partners.
+const INLOG_LINK = { href: '/login', label: 'Inloggen voor trainers' };
 
 // Matching (trainers/sportscholen) zit voorlopig in het afgeschermde deel — nog niet
 // zichtbaar voor gewone gebruikers, alleen voor de admin (om het intern te bekijken).
@@ -32,12 +40,7 @@ const PARTNER_LINKS: Record<string, { href: string; label: string }> = {
 };
 const GESPREKKEN_LINK = { href: '/gesprekken', label: 'Gesprekken' };
 
-const PUBLIEKE_LINKS = [
-  { href: '/waarom-krachttraining', label: 'Waarom krachttraining' },
-  { href: '/winkel', label: 'Winkel' },
-  { href: '/word-partner', label: 'Word partner' },
-  { href: '/login', label: 'Inloggen' },
-];
+const PUBLIEKE_LINKS = [...SITE_LINKS, INLOG_LINK];
 
 const linkStijl = (actief: boolean): CSSProperties => ({
   fontSize: 16,
@@ -104,56 +107,36 @@ export default function HeaderNav() {
   const partnerLink = PARTNER_LINKS[rol];
   const navLinks = partnerLink
     ? [partnerLink, GESPREKKEN_LINK]
-    : [
-        ...LINKS,
-        ...(isAdmin ? [MATCHING_LINK] : []),
-        { href: '/winkel', label: 'Winkel' },
-        { href: '/word-partner', label: 'Word partner' },
-        ...(isAdmin ? ADMIN_LINKS : []),
-      ];
+    : [...SITE_LINKS, ...(isAdmin ? [MATCHING_LINK, ...ADMIN_LINKS] : [])];
+
+  // Een menu-item is ook actief op de pagina's eronder (bijv. /oefeningen/schema).
+  const isActief = (href: string) => pathname === href || pathname.startsWith(href + '/');
 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
       {/* Volledige balk — verborgen op mobiel via CSS (.bs-nav-desktop, zie globals.css) */}
       <div className="bs-nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 24 }}>
         {ingelogd && (
-          <nav style={{ display: 'flex', gap: 20 }}>
+          <nav style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
             {navLinks.map((l) => (
-              <Link key={l.href} href={l.href} style={linkStijl(pathname === l.href)}>
+              <Link key={l.href} href={l.href} style={linkStijl(isActief(l.href))}>
                 {l.label}
               </Link>
             ))}
           </nav>
         )}
 
-        {ingelogd === false && (
+        {!ingelogd && (
           <>
             {PUBLIEKE_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} style={linkStijl(pathname === l.href)}>
+              <Link key={l.href} href={l.href} style={linkStijl(isActief(l.href))}>
                 {l.label}
               </Link>
             ))}
-            <Link
-              href="/login"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                padding: '11px 24px',
-                borderRadius: 999,
-                background: 'linear-gradient(135deg,#FF8601,#E85D00)',
-                color: '#FFF8EE',
-                fontWeight: 600,
-                fontSize: 16,
-                textDecoration: 'none',
-                boxShadow: '0 6px 16px rgba(232,93,0,0.25)',
-              }}
-            >
-              Deelnemen is gratis
-            </Link>
           </>
         )}
 
-        {ingelogd !== null && <TekstgrootteKnop compact />}
+        <TekstgrootteKnop compact />
 
         {ingelogd && (
           <button
@@ -174,7 +157,7 @@ export default function HeaderNav() {
       </div>
 
       {/* Hamburgerknop — alleen zichtbaar op mobiel via CSS (.bs-nav-toggle) */}
-      {ingelogd !== null && (
+      {(
         <button
           className="bs-nav-toggle"
           onClick={() => setMenuOpen((v) => !v)}
@@ -229,38 +212,17 @@ export default function HeaderNav() {
 
           {ingelogd &&
             navLinks.map((l) => (
-              <Link key={l.href} href={l.href} style={mobielLinkStijl(pathname === l.href)}>
+              <Link key={l.href} href={l.href} style={mobielLinkStijl(isActief(l.href))}>
                 {l.label}
               </Link>
             ))}
 
-          {ingelogd === false &&
+          {!ingelogd &&
             PUBLIEKE_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} style={mobielLinkStijl(pathname === l.href)}>
+              <Link key={l.href} href={l.href} style={mobielLinkStijl(isActief(l.href))}>
                 {l.label}
               </Link>
             ))}
-
-          {ingelogd === false && (
-            <Link
-              href="/login"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginTop: 16,
-                minHeight: 52,
-                borderRadius: 999,
-                background: 'linear-gradient(135deg,#FF8601,#E85D00)',
-                color: '#FFF8EE',
-                fontWeight: 700,
-                fontSize: 16,
-                textDecoration: 'none',
-              }}
-            >
-              Deelnemen is gratis
-            </Link>
-          )}
 
           {ingelogd && (
             <button

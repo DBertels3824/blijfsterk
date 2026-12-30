@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { OEFENINGEN, CATEGORIEEN, BENODIGDHEDEN, type Oefening } from '@/lib/oefeningen';
 import { OEFENING_POSES } from '@/lib/oefening-poses';
@@ -23,18 +22,17 @@ const MUTED = '#6F5A48';
 const ORANJE_TEKST = '#B34500';
 
 export default function OefeningenPagina() {
-  const router = useRouter();
-  const [laden, setLaden] = useState(true);
+  // Open site: iedereen mag de oefeningen zien. Alleen wie (nog) een account heeft
+  // en is ingelogd, ziet "laatst gedaan" en de knop om af te vinken.
+  const [ingelogd, setIngelogd] = useState(false);
   const [filter, setFilter] = useState<(typeof BENODIGDHEDEN)[number]>('Alles');
   const [laatstGedaan, setLaatstGedaan] = useState<Record<string, string>>({});
   const [veiligheidOpen, setVeiligheidOpen] = useState(false);
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) {
-        router.push('/login');
-        return;
-      }
+      if (!data.user) return;
+      setIngelogd(true);
 
       // Per oefening de meest recente keer dat 'ie gelogd is, zodat je op elke
       // kaart meteen ziet wanneer je 'm voor het laatst gedaan hebt.
@@ -51,28 +49,23 @@ export default function OefeningenPagina() {
         }
         setLaatstGedaan(laatste);
       }
-
-      setLaden(false);
     });
-  }, [router]);
-
-  if (laden) return <p style={{ padding: 24 }}>Laden...</p>;
+  }, []);
 
   const zichtbaar: Oefening[] = OEFENINGEN.filter(
     (o) => filter === 'Alles' || o.benodigdheden.includes(filter)
   );
 
   return (
-    // 110px onderaan zodat de zwevende coachknop nooit over de laatste "Ik heb dit gedaan"-knop valt.
-    <div style={{ maxWidth: 640, margin: '0 auto', padding: '24px 20px 110px' }}>
+    <div style={{ maxWidth: 640, margin: '0 auto', padding: '24px 20px 60px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <h1 style={{ fontSize: 26, margin: 0 }}>Oefeningen</h1>
-        <Link href="/oefeningen/schema" style={{ fontSize: 15, fontWeight: 700, color: ORANJE_TEKST, textDecoration: 'none' }}>
-          Jouw voortgang →
+        <h1 style={{ fontSize: 26, margin: 0 }}>Thuis trainen</h1>
+        <Link href="/oefeningen/schema" style={{ fontSize: 16, fontWeight: 700, color: ORANJE_TEKST, textDecoration: 'none', padding: '8px 0' }}>
+          Weekschema →
         </Link>
       </div>
       <p style={{ color: MUTED, fontSize: 16, margin: '6px 0 14px' }}>
-        Rustige oefeningen voor thuis. Met je weerstandsband, je matje of een flesje water.
+        Twaalf rustige oefeningen voor thuis. Met je weerstandsband, je matje of een flesje water.
       </p>
 
       {/* Veiligheid: één regel, uitklapbaar (UX-punt 5) */}
@@ -126,6 +119,7 @@ export default function OefeningenPagina() {
                 <OefeningKaart
                   key={oefening.id}
                   oefening={oefening}
+                  ingelogd={ingelogd}
                   laatstGedaan={laatstGedaan[oefening.id]}
                   onGedaan={(iso) => setLaatstGedaan((v) => ({ ...v, [oefening.id]: iso }))}
                 />
@@ -135,41 +129,23 @@ export default function OefeningenPagina() {
         );
       })}
 
-      {/* Coach-kaartje onderaan (UX-punt 5): eerst de oefeningen, dan de hulp */}
-      <button
-        onClick={() => window.dispatchEvent(new Event('blijfsterk:open-coach'))}
-        style={{
-          display: 'flex', alignItems: 'center', gap: 14, textAlign: 'left',
-          fontFamily: 'inherit', cursor: 'pointer', width: '100%',
-          background: '#FFFFFF', border: '2px solid #F3E4C8', borderRadius: 20,
-          padding: '14px 16px', marginTop: 8,
-        }}
-      >
-        <div
-          style={{
-            width: 44, height: 44, borderRadius: 999, flexShrink: 0,
-            background: 'linear-gradient(135deg,#FFBE0A,#FF8601)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontWeight: 800, color: '#3A1E00',
-          }}
-        >
-          D
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontWeight: 700, fontSize: 16, color: '#2B1B0E' }}>Niet zeker waar je moet beginnen?</div>
-          <div style={{ fontSize: 15, color: MUTED, marginTop: 2 }}>Vraag het Dirk, je virtuele coach →</div>
-        </div>
-      </button>
+      <p style={{ fontSize: 16, color: MUTED, lineHeight: 1.6, marginTop: 8 }}>
+        Niet zeker waar je moet beginnen? Het{' '}
+        <Link href="/oefeningen/schema" style={{ color: ORANJE_TEKST, fontWeight: 700 }}>weekschema</Link>{' '}
+        laat zien hoe je de oefeningen over de week verdeelt.
+      </p>
     </div>
   );
 }
 
 function OefeningKaart({
   oefening,
+  ingelogd,
   laatstGedaan,
   onGedaan,
 }: {
   oefening: Oefening;
+  ingelogd: boolean;
   laatstGedaan?: string;
   onGedaan: (iso: string) => void;
 }) {
@@ -245,9 +221,11 @@ function OefeningKaart({
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 700, fontSize: 18 }}>{oefening.naam}</div>
           <p style={{ color: MUTED, fontSize: 15.5, margin: '4px 0 0' }}>{oefening.uitleg}</p>
-          <p style={{ fontSize: 15, fontWeight: 700, margin: '6px 0 0', color: laatstGedaan ? '#2E7D32' : '#9E5A18' }}>
-            {laatstGedaan ? `Laatst gedaan: ${relatieveDatum(laatstGedaan)}` : 'Nog niet gedaan'}
-          </p>
+          {ingelogd && (
+            <p style={{ fontSize: 15, fontWeight: 700, margin: '6px 0 0', color: laatstGedaan ? '#2E7D32' : '#9E5A18' }}>
+              {laatstGedaan ? `Laatst gedaan: ${relatieveDatum(laatstGedaan)}` : 'Nog niet gedaan'}
+            </p>
+          )}
         </div>
       </div>
 
@@ -289,8 +267,8 @@ function OefeningKaart({
         </div>
       )}
 
-      {/* Daarna pas: afvinken */}
-      <button
+      {/* Daarna pas: afvinken. Alleen met een account; een bezoeker ziet deze knop niet. */}
+      {ingelogd && <button
         onClick={markeerGedaan}
         disabled={bezig}
         style={{
@@ -304,7 +282,7 @@ function OefeningKaart({
           <path d="M4 12.5l5 5L20 6.5" stroke={ORANJE_TEKST} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {bezig ? 'Bezig...' : 'Ik heb dit gedaan'}
-      </button>
+      </button>}
 
       {foutmelding && (
         <p style={{ color: '#B3261E', marginTop: 12, fontSize: 15, fontWeight: 600 }}>

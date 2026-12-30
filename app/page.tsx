@@ -3,41 +3,52 @@ import type { CSSProperties } from "react";
 import SponsorBanner from "./components/SponsorBanner";
 import IngelogdDoorsturen from "./components/IngelogdDoorsturen";
 
+// De startpagina van de open site: voor de bezoeker zonder account.
+// Drie dingen: waarom sterk blijven, thuis trainen, en verder met een trainer.
+// Eén hoofdknop: naar de oefeningen. Geen knop naar inloggen of de intake.
+
 const btnPrimary: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
   gap: 8,
   fontWeight: 700,
-  fontSize: 16,
+  fontSize: 17,
   borderRadius: 999,
-  minHeight: 52,
-  padding: "0 30px",
+  minHeight: 56,
+  padding: "0 34px",
   background: "linear-gradient(135deg,#FFBE0A,#FF8601)",
   color: "#3A1E00",
   textDecoration: "none",
   boxShadow: "0 6px 18px rgba(232,93,0,0.28)",
 };
 
-const btnSecondary: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  fontWeight: 700,
-  fontSize: 16,
-  borderRadius: 999,
-  minHeight: 52,
-  padding: "0 30px",
-  background: "#FFFFFF",
-  color: "#B34500",
-  border: "2px solid #F3E4C8",
-  textDecoration: "none",
-};
-
 const card: CSSProperties = {
   background: "#FFFFFF",
   border: "1px solid #F3E4C8",
   borderRadius: 24,
+  padding: "28px 24px",
+  display: "flex",
+  flexDirection: "column",
+};
+
+const kaartLink: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: 44,
+  marginTop: "auto",
+  paddingTop: 10,
+  fontWeight: 700,
+  fontSize: 16,
+  color: "#B34500",
+  textDecoration: "none",
+};
+
+const kaartTekst: CSSProperties = {
+  color: "#4A3624",
+  fontSize: 16,
+  lineHeight: 1.65,
+  margin: "10px 0 0",
 };
 
 export default function Home() {
@@ -46,20 +57,17 @@ export default function Home() {
       <IngelogdDoorsturen />
 
       {/* HERO */}
-      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "56px 24px 64px" }}>
-        <div style={{ maxWidth: 720, margin: "0 auto 40px", textAlign: "center" }}>
+      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "48px 24px 56px" }}>
+        <div style={{ maxWidth: 720, margin: "0 auto 36px", textAlign: "center" }}>
           <h1 style={{ fontSize: "clamp(30px, 5vw, 48px)", lineHeight: 1.1, margin: 0, fontWeight: 800, letterSpacing: "-0.01em" }}>
             Sterk blijven begint vandaag.
           </h1>
-          <p style={{ fontSize: 18, color: "#4A3624", margin: "20px auto 0", maxWidth: 500, lineHeight: 1.6 }}>
-            Persoonlijk advies over kracht en voeding, afgestemd op jou. Meld je nu gratis aan en begin vandaag
-            nog met de oefeningen.
+          <p style={{ fontSize: 18, color: "#4A3624", margin: "20px auto 0", maxWidth: 540, lineHeight: 1.6 }}>
+            Voor iedereen van 55 jaar en ouder. Rustige oefeningen voor thuis, een weekschema en artikelen.
+            Gratis, en je hebt geen account nodig.
           </p>
-          <div style={{ display: "flex", gap: 16, marginTop: 30, flexWrap: "wrap", justifyContent: "center" }}>
-            <Link href="/login" style={btnPrimary}>Deelnemen is gratis</Link>
-            <Link href="/waarom-krachttraining" style={btnSecondary}>Waarom krachttraining?</Link>
-            <Link href="/voor-wie" style={btnSecondary}>Voor wie is dit?</Link>
-            <Link href="/hoe-het-werkt" style={btnSecondary}>Hoe het werkt</Link>
+          <div style={{ marginTop: 28 }}>
+            <Link href="/oefeningen" style={btnPrimary}>Bekijk de oefeningen</Link>
           </div>
         </div>
 
@@ -95,43 +103,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VIDEO */}
+      {/* DRIE BLOKKEN */}
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "0 24px 64px" }}>
-        <div style={{ ...card, padding: "40px 32px", textAlign: "center" }}>
-          <h2 style={{ fontSize: 26, margin: 0 }}>Maak kennis met Blijf Sterk</h2>
-          <p style={{ color: "#6F5A48", marginTop: 8, fontSize: 15.5 }}>
-            Een korte introductie door de oprichter — binnenkort hier te bekijken.
-          </p>
-          <div
-            style={{
-              margin: "26px auto 0",
-              maxWidth: 700,
-              aspectRatio: "16 / 9",
-              borderRadius: 20,
-              position: "relative",
-              background: "linear-gradient(160deg,#F5E6C8,#EFD9AE)",
-              border: "1px solid #F3E4C8",
-            }}
-          >
-            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <div
-                style={{
-                  width: 68,
-                  height: 68,
-                  borderRadius: 999,
-                  background: "#FFFFFF",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  boxShadow: "0 8px 24px rgba(43,27,14,0.18)",
-                }}
-              >
-                <svg width="22" height="26" viewBox="0 0 26 30" fill="none"><path d="M2 2v26l22-13L2 2z" fill="#E85D00" /></svg>
-              </div>
-            </div>
-            <span style={{ position: "absolute", bottom: 14, left: 0, right: 0, textAlign: "center", fontSize: 15.5, color: "#6F5A48", fontWeight: 500 }}>
-              Introductievideo — wordt binnenkort toegevoegd
-            </span>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
+          <div style={card}>
+            <h2 style={{ fontSize: 22, margin: 0 }}>Waarom sterk blijven?</h2>
+            <p style={kaartTekst}>
+              Wie sterk blijft, kan langer zelf blijven doen wat hij of zij graag doet. De trap op, boodschappen
+              dragen, de kleinkinderen optillen.
+            </p>
+            <Link href="/waarom-krachttraining" style={kaartLink}>Lees waarom krachttraining helpt →</Link>
+          </div>
+
+          <div style={card}>
+            <h2 style={{ fontSize: 22, margin: 0 }}>Thuis trainen</h2>
+            <p style={kaartTekst}>
+              Twaalf rustige oefeningen, stap voor stap uitgelegd. Met een weerstandsband, een matje of een flesje
+              water. Het weekschema laat zien hoe je ze over de week verdeelt.
+            </p>
+            <Link href="/oefeningen/schema" style={kaartLink}>Bekijk het weekschema →</Link>
+          </div>
+
+          <div style={card}>
+            <h2 style={{ fontSize: 22, margin: 0 }}>Verder met een trainer</h2>
+            <p style={kaartTekst}>
+              Thuis oefenen is een goed begin. Met een trainer kom je verder: alleen, of samen in een kleine groep.
+              Iemand kijkt mee en houdt je bij de les.
+            </p>
+            <p style={{ ...kaartTekst, color: "#6F5A48", fontSize: 15.5 }}>
+              Komt binnenkort: een trainer bij jou in de buurt aanvragen.
+            </p>
           </div>
         </div>
       </section>
@@ -140,9 +141,9 @@ export default function Home() {
       <section style={{ background: "linear-gradient(120deg,#FFBE0A,#FF8601)", padding: "56px 24px" }}>
         <div style={{ maxWidth: 1140, margin: "0 auto", textAlign: "center" }}>
           <h2 style={{ fontSize: 28, color: "#3A1E00", margin: 0 }}>Klaar om te beginnen?</h2>
-          <p style={{ marginTop: 10, fontSize: 16.5, color: "#4A2C00" }}>Start vandaag nog — het kost je niets om te proberen.</p>
-          <Link href="/login" style={{ ...btnPrimary, marginTop: 22, background: "#2B1B0E", color: "#FFFFFF", boxShadow: "none" }}>
-            Deelnemen is gratis
+          <p style={{ marginTop: 10, fontSize: 17, color: "#4A2C00" }}>Kies een oefening en probeer het vandaag. Het kost niets.</p>
+          <Link href="/oefeningen" style={{ ...btnPrimary, marginTop: 22, background: "#2B1B0E", color: "#FFFFFF", boxShadow: "none" }}>
+            Naar de oefeningen
           </Link>
         </div>
       </section>

@@ -2,39 +2,37 @@
 //
 // Dit is de ENIGE bron voor feiten over de site: de assistent verzint niets. Staat iets
 // hier niet in, dan zegt hij dat eerlijk en geeft hij het door aan Dirk. Houd dit bestand
-// bij als er iets verandert aan de site, de prijzen of de werkwijze (zie claude/status.md).
+// bij als er iets verandert aan de site, de prijzen of de werkwijze (zie CLAUDE.md).
 
-export const KENNIS_BIJGEWERKT = '13 oktober 2026';
+export const KENNIS_BIJGEWERKT = '30 december 2026';
 
 export const KENNIS = `
 OVER BLIJF STERK
-- Blijf Sterk is een platform voor mensen van 55 jaar en ouder die thuis sterk, beweeglijk en zelfstandig willen blijven. Gebruiken is gratis.
-- Dirk is de eigenaar. "Dirk, je virtuele coach" in de app is een computerprogramma met kunstmatige intelligentie. Het is geen arts, fysiotherapeut of diëtist.
-- Jij, de hulp-assistent, bent een ander computerprogramma: de digitale hulp van Blijf Sterk. Je bent niet Dirk en niet de coach.
+- Blijf Sterk is een open site voor mensen van 55 jaar en ouder die thuis sterk, beweeglijk en zelfstandig willen blijven. Alles voor bezoekers is gratis. Je hebt geen account nodig.
+- Dirk is de eigenaar.
+- Jij, de hulp-assistent, bent een computerprogramma: de digitale hulp van Blijf Sterk. Je bent niet Dirk. Je bent geen arts, fysiotherapeut of diëtist.
+- De virtuele coach (de chatknop rechtsonder) is er niet meer. Vraagt iemand ernaar, zeg dat eerlijk en wijs op de oefeningen, het weekschema en de artikelen.
+
+WAT JE OP DE SITE KUNT
+- Thuis trainen: twaalf rustige basisoefeningen voor thuis, elk met uitleg, stappen en een korte video. Via Thuis trainen in het menu (/oefeningen). Iedereen kan ze bekijken, zonder inloggen. De oefeningen zijn nog niet beoordeeld door een fysiotherapeut; dat staat ook op de site. Bij twijfel eerst overleggen met de huisarts of fysiotherapeut.
+- Weekschema: een algemeen voorbeeld met drie trainingsdagen per week (/oefeningen/schema). Het is geen persoonlijk schema. Ook open voor iedereen.
+- Artikelen: via Artikelen in het menu (/artikelen). Er staat nu één artikel: Waarom krachttraining zo goed voor je is. Er komen er meer. Beloof geen datum.
+- Winkel: via Winkel in het menu (/winkel).
+- Grotere letters: de knop A+ Groter bovenin of in het menu.
+- Een nieuwsbrief is er nog niet. Die komt later. Beloof geen datum.
 
 ACCOUNT EN INLOGGEN
-- Een gratis account maak je aan op de pagina Inloggen, tabblad Account aanmaken, met je naam, e-mailadres en een wachtwoord. Daarna krijg je een e-mail om het account te bevestigen. Kijk ook in de map met ongewenste e-mail.
-- Wachtwoord vergeten: ga naar Inloggen, vul je e-mailadres in en tik op Wachtwoord vergeten. Je krijgt dan een e-mail met een link voor een nieuw wachtwoord.
-- Geen bevestigingsmail gekregen: controleer de ongewenste e-mail en of het e-mailadres goed is getypt. Lukt het dan nog niet, geef het door aan Dirk.
-- E-mailadres kwijt: een zoon, dochter of andere naaste kan helpen zoeken. Lukt dat niet, geef het door aan Dirk.
-- Een zoon, dochter of andere naaste kan het account voor je aanmaken, via de knop Ik help mijn vader of moeder op de pagina Inloggen. Het account blijft van de oudere. De helper kan niet meekijken in het account, tenzij je zelf je inloggegevens deelt.
-- Naam, intake en voorkeuren kun je zelf aanpassen in je profiel. De intake mag je overslaan met Liever later invullen.
+- Bezoekers hoeven geen account aan te maken en niet in te loggen. Inloggen is er alleen nog voor trainers en andere partners (Inloggen voor trainers in het menu).
+- Afvinken wat je gedaan hebt en je eigen voortgang zien kan niet zonder account. Voor bezoekers is dat er niet.
+- Wie eerder een account heeft aangemaakt: het account bestaat nog. Vragen daarover geef je door aan Dirk.
+- Wachtwoord vergeten (voor wie een account heeft): ga naar de inlogpagina, vul je e-mailadres in en tik op Wachtwoord vergeten. Je krijgt dan een e-mail met een link voor een nieuw wachtwoord. Kijk ook in de map met ongewenste e-mail.
 - Account of gegevens laten verwijderen, of vragen welke gegevens we hebben: dit regelt Dirk zelf. Geef dit altijd door (categorie privacy). Verwijderen gebeurt binnen dertig dagen.
 
-WAT JE IN DE APP KUNT
-- Oefeningen: twaalf rustige basisoefeningen voor thuis, elk met uitleg en een korte video, achter het tegeltje Oefeningen op het dashboard. Je moet daarvoor ingelogd zijn. De oefeningen zijn nog niet beoordeeld door een fysiotherapeut; dat staat ook in de app. Bij twijfel eerst overleggen met de huisarts of fysiotherapeut.
-- Jouw voortgang: je vinkt af wat je gedaan hebt en ziet je week.
-- Dirk de coach: de chatknop rechtsonder. Voor motivatie, het schema en algemene voedingstips. De coach geeft geen medisch advies.
-- Grotere letters: de knop A+ Groter bovenin of in het menu.
-- Op de telefoon zetten als app: de pagina Zet Blijf Sterk op je telefoon (/telefoon), met stappen voor iPhone en Android.
-- Herinneringen: je kunt meldingen aanzetten voor een seintje als je een tijd niet geoefend hebt. Dat is vrijwillig.
-
-TRAINERS EN SPORTSCHOLEN VOOR GEBRUIKERS
-- Een trainer, fysiotherapeut, sportmasseur, voedingsdeskundige of sportschool kiezen via Blijf Sterk is nog niet open voor gebruikers. Dat wordt later toegevoegd. Beloof geen datum.
-- Zodra het open gaat zie je alleen partners van Blijf Sterk, en het eerste contact loopt via een chat op het platform.
+EEN TRAINER VOOR BEZOEKERS
+- Met een trainer kom je verder dan alleen thuis: alleen of in een kleine groep. Een trainer aanvragen via Blijf Sterk kan nog niet. Dat komt later. Beloof geen datum.
 
 PARTNERS (TRAINERS, FYSIOTHERAPEUTEN, SPORTMASSEURS, VOEDINGSDESKUNDIGEN, SPORTSCHOLEN)
-- Aanmelden kan via de pagina Word partner (/word-partner). Aanmelden is gratis.
+- Aanmelden kan via Voor trainers in het menu (/word-partner). Aanmelden is gratis.
 - Gevraagd wordt: een KvK-nummer, een Verklaring Omtrent het Gedrag (VOG), een polisblad van de aansprakelijkheidsverzekering, en een bewijs van vakbekwaamheid. Een EHBO-, BHV- of reanimatiecertificaat is nodig voor trainers, fysiotherapeuten, sportmasseurs en sportscholen, niet voor voedingsdeskundigen. Fysiotherapeuten geven hun BIG-nummer, dat Dirk zelf controleert. Trainers, sportmasseurs en voedingsdeskundigen geven een registratienummer of een diploma.
 - Is alles compleet en kloppend, dan volgt toelating. Soms kijkt Dirk zelf mee; dat duurt een paar dagen.
 - Na toelating maak je een account met hetzelfde e-mailadres als je aanmelding. Daarna betaal je eenmalig €25 inschrijfgeld in je dashboard. Pas daarna ben je zichtbaar voor gebruikers. Dirk bepaalt of het inschrijfgeld in een bijzonder geval kwijtgescholden wordt. Beloof dat niet.

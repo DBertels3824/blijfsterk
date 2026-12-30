@@ -14,7 +14,7 @@ export default function HoeHetWerktPagina() {
       titel="Vier stappen, geen gedoe"
       intro="Blijf Sterk is gemaakt om vandaag nog te beginnen. Zo werkt het, van aanmelden tot je eerste oefening."
       ctaTitel="Klaar om te beginnen?"
-      ctaTekst="Aanmelden kost niets en duurt een minuut."
+      ctaTekst="De oefeningen zijn gratis en open voor iedereen."
     >
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
         {STAPPEN.map((stap, i) => (

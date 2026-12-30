@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
+import { COACH_ZICHTBAAR } from '@/lib/site-stand';
 import { berekenWeekstatus, type Weekstatus } from '@/lib/weekschema';
 import { ADMIN_EMAIL } from '@/lib/admin';
 
@@ -104,7 +105,7 @@ export default function DashboardPagina() {
 
       // Direct na de intake (?coach=1): Dirk opent zichzelf even om welkom te heten,
       // zodat de nieuwe gebruiker meteen een eerste stap krijgt aangereikt.
-      if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('coach') === '1') {
+      if (COACH_ZICHTBAAR && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('coach') === '1') {
         window.history.replaceState(null, '', '/dashboard');
         setTimeout(() => window.dispatchEvent(new Event('blijfsterk:open-coach')), 400);
       }
@@ -164,12 +165,12 @@ export default function DashboardPagina() {
           icon={<path d="M4 19V11M10 19V5M16 19v-8M22 20H2" stroke="#E85D00" strokeWidth="2.4" strokeLinecap="round" />}
         />
 
-        <GroteTegel
+        {COACH_ZICHTBAAR && <GroteTegel
           onClick={() => window.dispatchEvent(new Event('blijfsterk:open-coach'))}
           titel="Jouw coach"
           tekst="Stel Dirk een vraag"
           icon={<path d="M4 4h16v12H8l-4 4V4z" stroke="#E85D00" strokeWidth="2.4" strokeLinejoin="round" />}
-        />
+        />}
 
         <GroteTegel
           href="/intake"

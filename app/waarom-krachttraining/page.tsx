@@ -51,11 +51,13 @@ const VOORDELEN: Voordeel[] = [
 export default function WaaromKrachttrainingPagina() {
   return (
     <InfoPagina
-      label="Waarom trainen?"
+      label="Artikel"
+      terugHref="/artikelen"
+      terugLabel="← Alle artikelen"
       titel="Waarom krachttraining zo goed voor je is"
       intro="Krachttraining is niet iets voor jonge mensen in de sportschool. Juist na je 55e levert het je het meeste op. Hieronder staat op een rij wat wetenschappelijk onderzoek hierover laat zien."
       ctaTitel="Zelf ervaren wat krachttraining voor je doet?"
-      ctaTekst="Meld je gratis aan en begin vandaag nog met de oefeningen."
+      ctaTekst="Begin vandaag met een rustige oefening voor thuis. Gratis en zonder account."
     >
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
         {VOORDELEN.map((v) => (

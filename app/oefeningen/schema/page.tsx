@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { OEFENINGEN } from '@/lib/oefeningen';
 import { WEEKSCHEMA, berekenWeekstatus, type Weekstatus } from '@/lib/weekschema';
@@ -30,17 +29,15 @@ const statusKleur: Record<Weekstatus['soort'], { achtergrond: string; rand: stri
 };
 
 export default function WeekschemaPagina() {
-  const router = useRouter();
-  const [laden, setLaden] = useState(true);
+  // Open site: het weekschema is voor iedereen. De eigen voortgang tonen we alleen
+  // aan wie (nog) een account heeft en is ingelogd.
+  const [ingelogd, setIngelogd] = useState(false);
   const [weekstatus, setWeekstatus] = useState<Weekstatus | null>(null);
   const [totaal, setTotaal] = useState(0);
 
   useEffect(() => {
     supabase.auth.getUser().then(async ({ data }) => {
-      if (!data.user) {
-        router.push('/login');
-        return;
-      }
+      if (!data.user) return;
 
       const { count } = await supabase
         .from('voortgang')
@@ -62,26 +59,27 @@ export default function WeekschemaPagina() {
         setWeekstatus(berekenWeekstatus(dagenMetTraining.size));
       }
 
-      setLaden(false);
+      setIngelogd(true);
     });
-  }, [router]);
-
-  if (laden) return <p style={{ padding: 24 }}>Laden...</p>;
+  }, []);
 
   return (
     <div style={{ maxWidth: 640, margin: '0 auto', padding: '24px 20px 60px' }}>
-      <Link href="/dashboard" style={{ fontSize: 15, fontWeight: 700, color: '#B34500', textDecoration: 'none' }}>
-        ← Terug naar dashboard
+      <Link href="/oefeningen" style={{ display: 'inline-block', fontSize: 16, fontWeight: 700, color: '#B34500', textDecoration: 'none', padding: '8px 0' }}>
+        ← Terug naar de oefeningen
       </Link>
 
-      <h1 style={{ fontSize: 26, margin: '10px 0 6px' }}>Jouw voortgang</h1>
-      <p style={{ color: '#6F5A48', margin: '0 0 16px' }}>
-        {totaal === 0
-          ? 'Nog geen oefening afgevinkt. Elke oefening die je doet, telt mee.'
-          : `In totaal ${totaal} ${totaal === 1 ? 'oefening' : 'oefeningen'} afgevinkt. Goed bezig.`}
-      </p>
+      <h1 style={{ fontSize: 26, margin: '10px 0 6px' }}>Weekschema</h1>
 
-      {weekstatus && (
+      {ingelogd && (
+        <p style={{ color: '#6F5A48', margin: '0 0 16px' }}>
+          {totaal === 0
+            ? 'Nog geen oefening afgevinkt. Elke oefening die je doet, telt mee.'
+            : `In totaal ${totaal} ${totaal === 1 ? 'oefening' : 'oefeningen'} afgevinkt. Goed bezig.`}
+        </p>
+      )}
+
+      {ingelogd && weekstatus && (
         <div
           style={{
             fontSize: 15, fontWeight: 700, lineHeight: 1.6, borderRadius: 14, padding: '12px 16px', marginBottom: 16,
@@ -94,8 +92,7 @@ export default function WeekschemaPagina() {
         </div>
       )}
 
-      <h2 style={{ fontSize: 20, margin: '28px 0 6px' }}>Voorbeeld-weekschema</h2>
-      <p style={{ color: '#6F5A48', margin: '0 0 12px' }}>
+      <p style={{ color: '#6F5A48', fontSize: 16, margin: '0 0 12px' }}>
         Drie trainingsdagen per week, opgebouwd uit de oefeningen.
       </p>
 
@@ -128,10 +125,19 @@ export default function WeekschemaPagina() {
         ))}
       </div>
 
-      <p style={{ fontSize: 15, color: '#6F5A48', marginTop: 20 }}>
-        Zie de <Link href="/oefeningen" style={{ color: '#B34500', fontWeight: 700 }}>oefeningenbibliotheek</Link> voor
-        de uitleg, stappen en veiligheidstips per oefening.
+      <p style={{ fontSize: 16, color: '#6F5A48', margin: '20px 0 16px', lineHeight: 1.6 }}>
+        Bij elke oefening staan de uitleg, de stappen en de veiligheidstips.
       </p>
+      <Link
+        href="/oefeningen"
+        style={{
+          display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 54, borderRadius: 999,
+          fontWeight: 700, fontSize: 16.5, textDecoration: 'none', color: '#3A1E00',
+          background: 'linear-gradient(135deg,#FFBE0A,#FF8601)',
+        }}
+      >
+        Naar de oefeningen
+      </Link>
     </div>
   );
 }
