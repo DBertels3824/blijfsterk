@@ -68,82 +68,54 @@ export default function Home() {
     <div>
       <IngelogdDoorsturen />
 
-      {/* HERO */}
-      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "48px 24px 56px" }}>
-        <div style={{ margin: "0 auto 32px", textAlign: "center" }}>
-          <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: "#B34500" }}>Voor iedereen van 55 jaar en ouder</p>
-          <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.015em" }}>
-            Blijf de baas over je eigen dag.
-            <span className="bs-kop-merk" style={{ display: "block", color: "#2B1B0E", fontSize: "1.22em", lineHeight: 1.15, marginTop: "0.28em" }}>
-              {/* Het hart uit het logo: tilt zichzelf op en klopt daarna rustig. Alleen versiering. */}
-              <span className="bs-hart" aria-hidden="true" />
-              Blijf <span className="bs-streep">Sterk.</span>
-            </span>
-          </h1>
-          <p style={{ fontSize: "clamp(18px, 2.1vw, 21px)", color: "#4A3624", margin: "32px auto 0", maxWidth: 900, lineHeight: 1.55 }}>
+      {/* HERO: de foto staat bovenaan en vertelt het verhaal. Op een breed scherm ligt de kop
+          op een crème vlak over het rustige linkerdeel van de foto; de twee mensen rechts blijven
+          vrij. Op een smal scherm staat de kop onder de foto (zie .bs-hero-* in globals.css). */}
+      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "28px 24px 56px" }}>
+        <div className="bs-hero-foto">
+          <img className="bs-hero-img" src="/hero-photo.jpg" alt="Fitte 55-plussers tijdens krachttraining in het park" />
+          <div className="bs-hero-kaart">
+            <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: "#B34500" }}>Voor iedereen van 55 jaar en ouder</p>
+            <h1 className="bs-hero-kop" style={{ lineHeight: 1.06, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.015em" }}>
+              Blijf de baas over je eigen dag.
+              <span className="bs-kop-merk" style={{ display: "block", color: "#2B1B0E", fontSize: "1.22em", lineHeight: 1.15, marginTop: "0.28em" }}>
+                {/* Het hart uit het logo: tilt zichzelf op en klopt daarna rustig. Alleen versiering. */}
+                <span className="bs-hart" aria-hidden="true" />
+                Blijf <span className="bs-streep">Sterk.</span>
+              </span>
+            </h1>
+            <Link href="/trainer-zoeken" style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 26px", marginTop: 20 }}>
+              Vind een trainer bij jou in de buurt
+            </Link>
+          </div>
+        </div>
+
+        <div style={{ margin: "36px auto 0", textAlign: "center" }}>
+          <p style={{ fontSize: "clamp(18px, 2.1vw, 21px)", color: "#4A3624", margin: "0 auto", maxWidth: 900, lineHeight: 1.55 }}>
             Sterke spieren heb je elke dag nodig. Voor de trap, de boodschappen, de tuin en een stevige stap op
             een gladde stoep. Het mooie: sterker worden kan op elke leeftijd. En met een trainer naast je houd
             je het ook vol.
           </p>
 
-          {/* Breed scherm: eerst de zes blokjes, dan de knoppen. Op de telefoon staan de knoppen
-              bovenaan, anders moet je er te ver voor naar beneden (zie .bs-hero-volgorde). */}
-          <div className="bs-hero-volgorde">
-            <div className="bs-hero-knoppen">
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-              <Link href="/trainer-zoeken" style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px" }}>
-                Vind een trainer bij jou in de buurt
-              </Link>
-              <Link
-                href="/oefeningen"
-                style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px", background: "#FFFFFF", color: "#B34500", border: "2px solid #FF8601", boxShadow: "none" }}
-              >
-                Bekijk de 12 oefeningen voor thuis
-              </Link>
-            </div>
+          <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: "30px 0 0", textAlign: "left" }}>
+            {HERO_PUNTEN.map((p) => (
+              <li key={p.kop} style={{ background: "#FFFFFF", border: "1px solid #F3E4C8", borderRadius: 20, padding: "18px 18px 20px" }}>
+                <strong style={{ display: "block", fontSize: 18, lineHeight: 1.25, color: "#B34500" }}>{p.kop}</strong>
+                <span style={{ display: "block", marginTop: 6, fontSize: 16, lineHeight: 1.5, color: "#4A3624" }}>{p.tekst}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div style={{ marginTop: 30 }}>
+            <Link
+              href="/oefeningen"
+              style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px", background: "#FFFFFF", color: "#B34500", border: "2px solid #FF8601", boxShadow: "none" }}
+            >
+              Bekijk de 12 oefeningen voor thuis
+            </Link>
             <p style={{ margin: "14px 0 0", fontSize: 16, color: "#6F5A48" }}>
               Trainen met een trainer, alleen of in een groepje. Of thuis beginnen met het weekschema. Allebei zonder account.
             </p>
-            </div>
-            <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: 0, textAlign: "left" }}>
-              {HERO_PUNTEN.map((p) => (
-                <li key={p.kop} style={{ background: "#FFFFFF", border: "1px solid #F3E4C8", borderRadius: 20, padding: "18px 18px 20px" }}>
-                  <strong style={{ display: "block", fontSize: 18, lineHeight: 1.25, color: "#B34500" }}>{p.kop}</strong>
-                  <span style={{ display: "block", marginTop: 6, fontSize: 16, lineHeight: 1.5, color: "#4A3624" }}>{p.tekst}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-
-        <div style={{ position: "relative" }}>
-          <img
-            src="/hero-photo.jpg"
-            alt="Fitte 55-plussers tijdens krachttraining in het park"
-            style={{
-              width: "100%",
-              height: "auto",
-              borderRadius: 28,
-              display: "block",
-              border: "1px solid #F3E4C8",
-            }}
-          />
-          <div
-            style={{
-              position: "absolute",
-              left: 20,
-              bottom: 20,
-              background: "#FFFFFF",
-              border: "1px solid #F3E4C8",
-              borderRadius: 18,
-              padding: "12px 18px",
-              boxShadow: "0 10px 28px rgba(43,27,14,0.14)",
-              fontWeight: 700,
-              fontSize: 15,
-              maxWidth: 220,
-            }}
-          >
-            Samen houd je het vol
           </div>
         </div>
       </section>
