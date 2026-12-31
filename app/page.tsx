@@ -81,8 +81,7 @@ export default function Home() {
           De knop "Vind een trainer" is het verdienmodel en staat daarom groot en alleen.
           De tweede knop (oefeningen voor thuis) is voor nu weggehaald (besluit Dirk). */}
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "36px 24px 56px", textAlign: "center" }}>
-        <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: "#B34500" }}>Voor iedereen van 55 jaar en ouder</p>
-        <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.015em" }}>
+        <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: 0, fontWeight: 800, letterSpacing: "-0.015em" }}>
           Sterk blijven doe je niet alleen.
           {/* Tweede regel: het merk als afzender van de belofte. Het hart tilt zichzelf op en klopt rustig. */}
           <span className="bs-kop-merk" style={{ display: "block", color: "#2B1B0E", fontSize: "0.62em", lineHeight: 1.25, marginTop: "0.5em", letterSpacing: 0 }}>
@@ -124,13 +123,9 @@ export default function Home() {
           </p>
         </div>
 
-        <p style={{ fontSize: "clamp(18px, 2.1vw, 21px)", color: "#4A3624", margin: "36px auto 0", maxWidth: 900, lineHeight: 1.55 }}>
-          Sterke spieren heb je elke dag nodig. Voor de trap, de boodschappen, de tuin en een stevige stap op
-          een gladde stoep. Het mooie: sterker worden kan op elke leeftijd. En met een trainer naast je houd
-          je het ook vol.
-        </p>
+        <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", margin: "52px 0 0" }}>Waar je het voor doet</h2>
 
-        <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: "30px 0 0", textAlign: "left" }}>
+        <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: "22px 0 0", textAlign: "left" }}>
           {HERO_PUNTEN.map((p) => (
             <li key={p.kop} style={{ background: "#FFFFFF", border: "1px solid #F3E4C8", borderRadius: 20, padding: "18px 18px 20px" }}>
               <strong style={{ display: "block", fontSize: 18, lineHeight: 1.25, color: "#B34500" }}>{p.kop}</strong>
@@ -138,38 +133,6 @@ export default function Home() {
             </li>
           ))}
         </ul>
-      </section>
-
-      {/* WAAROM MET EEN TRAINER */}
-      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "0 24px 56px" }}>
-        <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", margin: 0, textAlign: "center" }}>
-          Alleen beginnen is moeilijk. Samen lukt het wel.
-        </h2>
-        <p style={{ fontSize: 17, color: "#4A3624", margin: "12px auto 28px", maxWidth: 600, lineHeight: 1.6, textAlign: "center" }}>
-          De meeste mensen weten best dat bewegen goed is. Het lastige is beginnen, en blijven komen.
-          Daar is een trainer voor.
-        </p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
-          <div style={card}>
-            <h3 style={{ fontSize: 21, margin: 0 }}>Iemand kijkt mee</h3>
-            <p style={kaartTekst}>
-              Doe ik het wel goed? Een trainer ziet het meteen en past de oefening aan jou aan. Jouw tempo,
-              jouw lichaam.
-            </p>
-          </div>
-          <div style={card}>
-            <h3 style={{ fontSize: 21, margin: 0 }}>Je blijft komen</h3>
-            <p style={kaartTekst}>
-              Een afspraak sla je minder snel over dan een goed voornemen. Zeker als er iemand op je wacht.
-            </p>
-          </div>
-          <div style={card}>
-            <h3 style={{ fontSize: 21, margin: 0 }}>Alleen of met een groepje</h3>
-            <p style={kaartTekst}>
-              Liever één op één, of juist samen met een paar leeftijdgenoten? Jij zegt het. Gezellig mag ook.
-            </p>
-          </div>
-        </div>
       </section>
 
       {/* THUIS BEGINNEN */}
@@ -196,17 +159,6 @@ export default function Home() {
             </p>
             <Link href="/waarom-krachttraining" style={kaartLink}>Lees het artikel →</Link>
           </div>
-        </div>
-      </section>
-
-      {/* CTA BAND */}
-      <section style={{ background: "linear-gradient(120deg,#FFBE0A,#FF8601)", padding: "56px 24px" }}>
-        <div style={{ maxWidth: 1140, margin: "0 auto", textAlign: "center" }}>
-          <h2 style={{ fontSize: 28, color: "#3A1E00", margin: 0 }}>Benieuwd wie er bij jou in de buurt traint?</h2>
-          <p style={{ marginTop: 10, fontSize: 17, color: "#4A2C00" }}>Zeg waar je woont. Wij gaan voor je op zoek.</p>
-          <Link href="/trainer-zoeken" style={{ ...btnPrimary, marginTop: 22, background: "#2B1B0E", color: "#FFFFFF", boxShadow: "none" }}>
-            Zoek een trainer
-          </Link>
         </div>
       </section>
 

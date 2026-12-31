@@ -3,11 +3,11 @@ import type { CSSProperties } from 'react';
 import AanvraagFormulier from './AanvraagFormulier';
 import { MAX_VOORSTELLEN, ZOEKTIJD_WEKEN } from '@/lib/trainer-aanvragen';
 
-// "Zoek een trainer": de bezoeker vraagt een trainer aan, zonder account.
+// "Vind een trainer": de bezoeker vraagt een trainer aan, zonder account.
 // Dirk leest elke aanvraag zelf. Er gaat niets automatisch naar een trainer.
 
 export const metadata: Metadata = {
-  title: 'Zoek een trainer bij jou in de buurt | Blijf Sterk',
+  title: 'Vind een trainer bij jou in de buurt | Blijf Sterk',
   description:
     'Vertel waar je woont en wat je wilt. Wij zoeken een trainer bij jou in de buurt die past bij 55-plussers. Alleen of in een kleine groep. Aanvragen kost niets.',
 };
@@ -66,7 +66,7 @@ export default function TrainerZoeken() {
   return (
     <div>
       <section style={{ maxWidth: 760, margin: '0 auto', padding: '44px 24px 8px', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: '#B34500' }}>Zoek een trainer</p>
+        <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: '#B34500' }}>Vind een trainer</p>
         <h1 style={{ fontSize: 'clamp(30px, 5vw, 44px)', lineHeight: 1.12, margin: '10px 0 0', fontWeight: 800 }}>
           Iemand die naast je staat. En zegt: dat kun jij.
         </h1>

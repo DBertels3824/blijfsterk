@@ -110,7 +110,7 @@ export default async function ArtikelPagina({ params }: ArtikelProps) {
           fontWeight: 700, fontSize: 16, color: "#B34500", textAlign: "center",
         }}
       >
-        Liever met begeleiding? Zoek een trainer bij jou in de buurt
+        Liever met begeleiding? Vind een trainer bij jou in de buurt
       </Link>
     </article>
   );
