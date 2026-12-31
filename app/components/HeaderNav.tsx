@@ -12,7 +12,7 @@ import TekstgrootteKnop from '@/app/components/TekstgrootteKnop';
 // pagina's bestaan nog, maar staan niet meer in het menu.
 const SITE_LINKS = [
   { href: '/trainer-zoeken', label: 'Vind een trainer' },
-  { href: '/oefeningen', label: 'Thuis trainen' },
+  { href: '/oefeningen', label: "Trainingsvideo's" },
   { href: '/artikelen', label: 'Artikelen' },
   { href: '/winkel', label: 'Winkel' },
   // 'Voor trainers' (/word-partner) staat bewust niet in het menu: een trainer krijgt

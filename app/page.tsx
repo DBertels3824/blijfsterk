@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import SponsorBanner from "./components/SponsorBanner";
 import IngelogdDoorsturen from "./components/IngelogdDoorsturen";
 
 // De startpagina van de open site: voor de bezoeker zonder account.
@@ -22,34 +21,6 @@ const btnPrimary: CSSProperties = {
   color: "#3A1E00",
   textDecoration: "none",
   boxShadow: "0 6px 18px rgba(232,93,0,0.28)",
-};
-
-const card: CSSProperties = {
-  background: "#FFFFFF",
-  border: "1px solid #F3E4C8",
-  borderRadius: 24,
-  padding: "28px 24px",
-  display: "flex",
-  flexDirection: "column",
-};
-
-const kaartLink: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  minHeight: 44,
-  marginTop: "auto",
-  paddingTop: 10,
-  fontWeight: 700,
-  fontSize: 16,
-  color: "#B34500",
-  textDecoration: "none",
-};
-
-const kaartTekst: CSSProperties = {
-  color: "#4A3624",
-  fontSize: 16,
-  lineHeight: 1.65,
-  margin: "10px 0 0",
 };
 
 // Waar je sterk voor wilt zijn. Bewust zonder medische beloftes:
@@ -154,34 +125,6 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* THUIS BEGINNEN */}
-      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "8px 24px 64px" }}>
-        <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", margin: "0 0 24px", textAlign: "center" }}>Vandaag al beginnen? Dat kan thuis.</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
-          <div style={card}>
-            <h3 style={{ fontSize: 21, margin: 0 }}>Twaalf oefeningen</h3>
-            <p style={kaartTekst}>
-              Rustig en stap voor stap uitgelegd, met video. Met een weerstandsband, een matje of een flesje water.
-            </p>
-            <Link href="/oefeningen" style={kaartLink}>Bekijk de oefeningen →</Link>
-          </div>
-          <div style={card}>
-            <h3 style={{ fontSize: 21, margin: 0 }}>Een weekschema</h3>
-            <p style={kaartTekst}>Drie dagen in de week. Het schema laat zien welke oefeningen je op welke dag doet.</p>
-            <Link href="/oefeningen/schema" style={kaartLink}>Bekijk het weekschema →</Link>
-          </div>
-          <div style={card}>
-            <h3 style={{ fontSize: 21, margin: 0 }}>Waarom sterk blijven?</h3>
-            <p style={kaartTekst}>
-              Wie sterk blijft, kan langer zelf blijven doen wat hij of zij graag doet. Lees wat krachttraining
-              daarbij doet.
-            </p>
-            <Link href="/waarom-krachttraining" style={kaartLink}>Lees het artikel →</Link>
-          </div>
-        </div>
-      </section>
-
-      <SponsorBanner />
     </div>
   );
 }

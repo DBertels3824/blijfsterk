@@ -14,7 +14,7 @@ OVER BLIJF STERK
 - De virtuele coach (de chatknop rechtsonder) is er niet meer. Vraagt iemand ernaar, zeg dat eerlijk en wijs op de oefeningen, het weekschema en de artikelen.
 
 WAT JE OP DE SITE KUNT
-- Thuis trainen: twaalf rustige basisoefeningen voor thuis, elk met uitleg, stappen en een korte video. Via Thuis trainen in het menu (/oefeningen). Iedereen kan ze bekijken, zonder inloggen. De oefeningen zijn nog niet beoordeeld door een fysiotherapeut; dat staat ook op de site. Bij twijfel eerst overleggen met de huisarts of fysiotherapeut.
+- Trainingsvideo's: twaalf rustige basisoefeningen voor thuis, elk met uitleg, stappen en een korte video. Via Trainingsvideo's in het menu (/oefeningen). Iedereen kan ze bekijken, zonder inloggen. De oefeningen zijn nog niet beoordeeld door een fysiotherapeut; dat staat ook op de site. Bij twijfel eerst overleggen met de huisarts of fysiotherapeut.
 - Weekschema: een algemeen voorbeeld met drie trainingsdagen per week (/oefeningen/schema). Het is geen persoonlijk schema. Ook open voor iedereen.
 - Artikelen: via Artikelen in het menu (/artikelen). Er staat nu één artikel: Waarom krachttraining zo goed voor je is. Er komen er meer. Beloof geen datum.
 - Winkel: via Winkel in het menu (/winkel).

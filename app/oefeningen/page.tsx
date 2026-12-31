@@ -59,7 +59,7 @@ export default function OefeningenPagina() {
   return (
     <div style={{ maxWidth: 640, margin: '0 auto', padding: '24px 20px 60px' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-        <h1 style={{ fontSize: 26, margin: 0 }}>Thuis trainen</h1>
+        <h1 style={{ fontSize: 26, margin: 0 }}>Trainingsvideo&apos;s</h1>
         <Link href="/oefeningen/schema" style={{ fontSize: 16, fontWeight: 700, color: ORANJE_TEKST, textDecoration: 'none', padding: '8px 0' }}>
           Weekschema →
         </Link>
