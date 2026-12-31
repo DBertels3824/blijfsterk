@@ -70,7 +70,7 @@ export default function Home() {
           <span className="bs-streep">Blijf Sterk</span> zoekt de trainer die bij je past.
         </p>
 
-        <div style={{ marginTop: 20 }}>
+        <div style={{ marginTop: 34 }}>
           <Link href="/trainer-zoeken" className="bs-knop-hoofd" style={{ ...btnPrimary, minHeight: 68, fontSize: 21, padding: "12px 34px 12px 40px", gap: 14 }}>
             Vind een trainer bij jou in de buurt
             <span className="bs-knop-pijl" aria-hidden="true">→</span>
