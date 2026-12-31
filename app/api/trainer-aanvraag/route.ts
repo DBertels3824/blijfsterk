@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { SITE_URL, emailGeldig, stuurMail } from '@/lib/email';
+import { POSTVAK_EMAIL } from '@/lib/admin';
 import { VORMEN, bevestigingOnderwerp, bevestigingTekst, type AanvraagVorm } from '@/lib/trainer-aanvragen';
 
 export const dynamic = 'force-dynamic';
@@ -74,6 +75,7 @@ export async function POST(req: Request) {
           onderwerp: bevestigingOnderwerp(),
           tekst: bevestigingTekst({ naam, plaats, vorm, wens: wens || null, email, telefoon: telefoon || null }, SITE_URL),
           soort: 'melding',
+          kopieAan: POSTVAK_EMAIL,
         });
         mail = uitkomst.ok;
       }

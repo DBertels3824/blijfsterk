@@ -115,6 +115,9 @@ export default function PartnerBetalingen({ trainerIds }: { trainerIds: string[]
                 {b.soort === 'matchvergoeding' && (
                   <div style={{ fontSize: 15, color: '#6F5A48', marginTop: 4 }}>Na betaling gaat het gesprek met je nieuwe klant open.</div>
                 )}
+                {b.soort === 'kennismaking' && (
+                  <div style={{ fontSize: 15, color: '#6F5A48', marginTop: 4 }}>Na betaling zie je de naam en de contactgegevens van je klant.</div>
+                )}
                 {b.soort === 'inschrijfgeld' && (
                   <div style={{ fontSize: 15, color: '#4A3624', marginTop: 4 }}>Eenmalig. Na betaling sta je op het platform en kunnen gebruikers je kiezen.</div>
                 )}

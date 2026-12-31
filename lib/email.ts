@@ -89,6 +89,8 @@ export async function stuurMail(
     onderwerp: string;
     tekst: string;
     soort?: MailSoort;
+    // Kopie (cc) naar een eigen postvak. De ontvanger ziet dit adres.
+    kopieAan?: string | null;
     ticketId?: string | null;
     inReplyTo?: string | null;
     references?: string[];
@@ -133,6 +135,9 @@ export async function stuurMail(
     if (mail.inReplyTo) headers['In-Reply-To'] = mail.inReplyTo;
     if (mail.references && mail.references.length) headers['References'] = mail.references.join(' ');
 
+    const kopieRuw = (mail.kopieAan || '').trim().toLowerCase();
+    const kopie = kopieRuw && emailGeldig(kopieRuw) && kopieRuw !== aan ? kopieRuw : null;
+
     const voet = `\n\n--\nBlijf Sterk\n${SITE_URL}`;
     const antwoord = await fetch(`${RESEND}/emails`, {
       method: 'POST',
@@ -140,6 +145,7 @@ export async function stuurMail(
       body: JSON.stringify({
         from: van,
         to: [aan],
+        ...(kopie ? { cc: [kopie] } : {}),
         subject: mail.onderwerp.slice(0, 200),
         text: mail.tekst + voet,
         html: naarHtml(mail.tekst + voet),

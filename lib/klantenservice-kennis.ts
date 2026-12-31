@@ -44,8 +44,10 @@ EEN TRAINER VOOR BEZOEKERS
 - Een trainer krijgt van elke betaling aan Blijf Sterk een factuur.
 
 PARTNERS (TRAINERS, FYSIOTHERAPEUTEN, SPORTMASSEURS, VOEDINGSDESKUNDIGEN, SPORTSCHOLEN)
+- Na een aanvraag voor een trainer krijgt de bezoeker een bevestiging per e-mail, met alles wat is ingevuld en een link naar de voorwaarden. Komt die mail niet aan: laat de bezoeker in de map ongewenste mail kijken en geef het anders door aan Dirk.
+- Hulp staat niet meer in het menu bovenaan. De link naar hulp staat onderaan elke pagina.
 - Aanmelden gaat op uitnodiging. Een trainer krijgt van Dirk een persoonlijke link naar het aanmeldformulier. Er staat geen aanmeldknop in het menu. Wil een trainer zich aanmelden zonder uitnodiging: noteer naam, plaats en e-mailadres en geef het door aan Dirk. Aanmelden is gratis.
-- Een trainer die al via Blijf Sterk werkt, logt in via Inloggen voor trainers. Hij of zij ziet daar: het aantal klanten, de gesprekken met klanten, de afrekeningen en facturen, en beoordelingen als die er zijn.
+- Een trainer die al via Blijf Sterk werkt, logt in via Inloggen voor trainers. Hij of zij ziet daar: bij welke aanvragen hij is voorgesteld, welke klant met hem wil kennismaken (aannemen of niet aannemen), de afrekeningen en facturen, zijn klanten, en de tekst waarmee wij hem voorstellen (die kan hij zelf aanpassen). De naam en contactgegevens van een klant ziet de trainer pas nadat hij de kennismaking heeft aangenomen en betaald. Na twee weken vraagt het dashboard of ze samen doorgaan.
 - Bij een nieuwe aanvraag in de buurt krijgen trainers die al bij Blijf Sterk zijn aangesloten voorrang boven nieuwe trainers. De bezoeker kiest altijd zelf.
 - Gevraagd wordt: een KvK-nummer, een Verklaring Omtrent het Gedrag (VOG), een polisblad van de aansprakelijkheidsverzekering, en een bewijs van vakbekwaamheid. Een EHBO-, BHV- of reanimatiecertificaat is nodig voor trainers, fysiotherapeuten, sportmasseurs en sportscholen, niet voor voedingsdeskundigen. Fysiotherapeuten geven hun BIG-nummer, dat Dirk zelf controleert. Trainers, sportmasseurs en voedingsdeskundigen geven een registratienummer of een diploma.
 - Is alles compleet en kloppend, dan volgt toelating. Soms kijkt Dirk zelf mee; dat duurt een paar dagen.

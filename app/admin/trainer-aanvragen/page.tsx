@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
-import { ADMIN_EMAIL } from '@/lib/admin';
-import { STATUSSEN, statusLabel, vormLabel, type AanvraagStatus, type TrainerAanvraag } from '@/lib/trainer-aanvragen';
+import { ADMIN_EMAIL, POSTVAK_EMAIL } from '@/lib/admin';
+import Voorstellen, { type TrainerKeuze } from './Voorstellen';
+import { STATUSSEN, bevestigingOnderwerp, bevestigingTekst, statusLabel, vormLabel, type AanvraagStatus, type TrainerAanvraag } from '@/lib/trainer-aanvragen';
 
 // Alleen voor Dirk: de aanvragen van bezoekers die een trainer zoeken.
 // Hier gaat niets automatisch de deur uit. Dirk zoekt, mailt en zet zelf de stand.
@@ -14,6 +15,7 @@ export default function TrainerAanvragenAdmin() {
   const router = useRouter();
   const [toegestaan, setToegestaan] = useState<boolean | null>(null);
   const [lijst, setLijst] = useState<TrainerAanvraag[]>([]);
+  const [trainers, setTrainers] = useState<TrainerKeuze[]>([]);
   const [laden, setLaden] = useState(true);
   const [fout, setFout] = useState('');
 
@@ -36,6 +38,9 @@ export default function TrainerAanvragenAdmin() {
         .order('created_at', { ascending: false });
       if (error) setFout('De aanvragen konden niet worden opgehaald. Bestaat de tabel trainer_aanvragen al?');
       setLijst((data as TrainerAanvraag[]) || []);
+      // Alleen trainers met een eigen account: zonder inlog kan een trainer niets aannemen.
+      const { data: t } = await supabase.from('trainers').select('id, naam, plaats').not('user_id', 'is', null).order('naam');
+      setTrainers((t as TrainerKeuze[]) || []);
       setLaden(false);
     };
     laad();
@@ -91,6 +96,14 @@ export default function TrainerAanvragenAdmin() {
                 <a href={`mailto:${a.email}`} style={{ color: '#B34500', fontWeight: 700 }}>{a.email}</a>
                 {a.telefoon ? ` · ${a.telefoon}` : ''}
               </div>
+              {/* Tussenstap zolang de maildienst niet werkt: de bevestiging openen in Dirks eigen
+                  mailprogramma, al ingevuld. Dirk drukt zelf op verzenden. */}
+              <a
+                href={`mailto:${encodeURIComponent(a.email)}?cc=${encodeURIComponent(POSTVAK_EMAIL)}&subject=${encodeURIComponent(bevestigingOnderwerp())}&body=${encodeURIComponent(bevestigingTekst(a, 'https://www.blijfsterk.nl'))}`}
+                style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 8, fontWeight: 700, fontSize: 16, color: '#B34500' }}
+              >
+                Bevestiging openen in mijn mailprogramma →
+              </a>
               <label style={{ display: 'block', fontWeight: 700, fontSize: 15, marginTop: 14 }}>
                 Stand: {statusLabel(a.status)}
                 <select
@@ -114,6 +127,7 @@ export default function TrainerAanvragenAdmin() {
                   ))}
                 </select>
               </label>
+              <Voorstellen aanvraagId={a.id} trainers={trainers} />
             </div>
           ))}
         </div>
