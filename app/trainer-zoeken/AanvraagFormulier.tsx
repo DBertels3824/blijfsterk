@@ -86,7 +86,7 @@ export default function AanvraagFormulier() {
         <h2 style={{ fontSize: 24, margin: 0 }}>Je aanvraag is binnen. Dank je wel.</h2>
         <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '12px 0 0' }}>
           {mailVerstuurd ? 'We hebben je een e-mail gestuurd met wat je hebt ingevuld. ' : ''}
-          Wij lezen je aanvraag zelf. Je krijgt bericht per e-mail zodra we iets voor je hebben. We zoeken
+          Wij gaan voor je zoeken. Je krijgt bericht per e-mail zodra we iets voor je hebben. We zoeken
           hooguit {ZOEKTIJD_WEKEN} weken.
         </p>
         <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '12px 0 0' }}>

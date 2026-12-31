@@ -57,8 +57,8 @@ const kaartTekst: CSSProperties = {
 // Onze werkwijze in het kort, direct onder de hoofdknop. Alleen wat we echt doen
 // (zie de controles op /trainer-zoeken). Geen sterren of cijfers: die bestaan nog niet.
 const WERKWIJZE = [
-  { kop: "Wij lezen je aanvraag zelf", tekst: "Een mens kijkt wat bij jou past. Geen automaat." },
-  { kop: "Wij controleren elke trainer zelf", tekst: "Eerst een VOG, een verzekering en een diploma. Dan pas stellen wij iemand voor." },
+  { kop: "Wij zoeken bij jou in de buurt", tekst: "Jij zegt waar je woont en wat je wilt. Wij zoeken trainers die daarbij passen." },
+  { kop: "Wij controleren elke trainer zelf", tekst: "Eerst een Verklaring Omtrent het Gedrag (VOG), een verzekering en een diploma. Dan pas stellen wij iemand voor." },
   { kop: "Jij kiest, uit hooguit drie", tekst: "Je ziet wie het zijn en kiest zelf met wie je kennismaakt." },
   { kop: "Je zit nergens aan vast", tekst: "Aanvragen kost niets. Je hoort van ons bij elke stap." },
 ];
@@ -83,22 +83,23 @@ export default function Home() {
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "36px 24px 56px", textAlign: "center" }}>
         <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: 0, fontWeight: 800, letterSpacing: "-0.015em" }}>
           Sterk blijven doe je niet alleen.
-          {/* Tweede regel: het merk als afzender van de belofte. Het hart tilt zichzelf op en klopt rustig. */}
-          <span className="bs-kop-merk" style={{ display: "block", color: "#2B1B0E", fontSize: "0.62em", lineHeight: 1.25, marginTop: "0.5em", letterSpacing: 0 }}>
-            <span className="bs-hart" aria-hidden="true" />
-            <span className="bs-streep">Blijf Sterk</span> zoekt de trainer die bij je past.
-          </span>
         </h1>
 
         {/* De eye-opener, direct onder de kop. Bron en toelichting staan bij "Waar je het voor doet". */}
-        <p style={{ fontSize: "clamp(17px, 2vw, 20px)", color: "#4A3624", margin: "16px auto 0", maxWidth: 760, lineHeight: 1.45 }}>
+        <p style={{ fontSize: "clamp(19px, 2.3vw, 24px)", color: "#4A3624", margin: "18px auto 0", maxWidth: 860, lineHeight: 1.4, fontStyle: "italic" }}>
           Wist je dat je vanaf ongeveer je 40e spiermassa verliest als je niet traint?
           Grofweg <strong style={{ color: "#B34500" }}>5 tot 10 procent per tien jaar</strong>.
         </p>
 
         <img className="bs-hero-strook" src="/hero-photo.jpg" alt="Fitte 55-plussers tijdens krachttraining in het park" />
 
-        <div style={{ marginTop: 28 }}>
+        {/* Direct onder de foto: het merk als antwoord, vlak boven de knop. Het hart tilt zichzelf op en klopt rustig. */}
+        <p className="bs-kop-merk" style={{ color: "#2B1B0E", fontSize: "clamp(21px, 3.7vw, 37px)", fontWeight: 800, lineHeight: 1.25, margin: "24px 0 0" }}>
+          <span className="bs-hart" aria-hidden="true" />
+          <span className="bs-streep">Blijf Sterk</span> zoekt de trainer die bij je past.
+        </p>
+
+        <div style={{ marginTop: 20 }}>
           <Link href="/trainer-zoeken" className="bs-knop-hoofd" style={{ ...btnPrimary, minHeight: 68, fontSize: 21, padding: "12px 34px 12px 40px", gap: 14 }}>
             Vind een trainer bij jou in de buurt
             <span className="bs-knop-pijl" aria-hidden="true">→</span>

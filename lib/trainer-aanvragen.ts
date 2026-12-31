@@ -68,7 +68,7 @@ export function bevestigingTekst(
     `Beste ${a.naam},`,
     'Dank je wel voor je aanvraag. Die is goed bij ons binnengekomen.',
     `Dit heb je ingevuld:\n${regels.join('\n')}`,
-    `Hoe gaat het verder?\nWij lezen je aanvraag zelf en zoeken trainers bij jou in de buurt. Elke trainer controleren wij zelf: eerst een VOG, een verzekering en een diploma. Je krijgt hooguit ${MAX_VOORSTELLEN} trainers te zien en kiest zelf met wie je kennismaakt. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken. Je hoort van ons, ook als we niemand vinden.`,
+    `Hoe gaat het verder?\nWij zoeken trainers bij jou in de buurt. Elke trainer controleren wij zelf: eerst een Verklaring Omtrent het Gedrag (VOG), een verzekering en een diploma. Je krijgt hooguit ${MAX_VOORSTELLEN} trainers te zien en kiest zelf met wie je kennismaakt. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken. Je hoort van ons, ook als we niemand vinden.`,
     'Aanvragen kost je niets en je zit nergens aan vast.',
     `Klopt er iets niet, of wil je je aanvraag intrekken? Beantwoord dan deze mail.`,
     `Onze voorwaarden: ${siteUrl}/voorwaarden\nHoe wij met je gegevens omgaan: ${siteUrl}/privacy\nZo controleren wij een trainer: ${siteUrl}/trainer-zoeken#veilig`,

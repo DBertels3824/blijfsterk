@@ -41,7 +41,7 @@ const STAPPEN = [
   },
   {
     kop: 'Wij zoeken voor je',
-    tekst: `Wij lezen je aanvraag zelf en zoeken trainers bij jou in de buurt. Elke trainer controleren wij zelf: eerst een VOG, een verzekering en een diploma. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken.`,
+    tekst: `Wij zoeken trainers bij jou in de buurt. Elke trainer controleren wij zelf: eerst een Verklaring Omtrent het Gedrag (VOG), een verzekering en een diploma. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken.`,
     link: { href: '#veilig', label: 'Zo controleren wij een trainer ↓' },
   },
   {
