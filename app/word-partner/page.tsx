@@ -3,7 +3,17 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { TARIEVEN } from '@/lib/juridisch';
-import { isPartnerType, PARTNERTYPEN, PARTNERTYPEN_VOLGORDE, type DocumentSleutel, type PartnerType } from '@/lib/partnertypen';
+import {
+  isPartnerType,
+  PARTNERTYPEN,
+  PARTNERTYPEN_VOLGORDE,
+  VOG_AANVRAGEN_URL,
+  VOG_IN_AANVRAAG_REDEN,
+  VOG_IN_AANVRAAG_SLEUTEL,
+  type DocumentSleutel,
+  type PartnerType,
+} from '@/lib/partnertypen';
+import { HULP_EMAIL } from '@/lib/admin';
 
 const inputStijl: React.CSSProperties = {
   fontFamily: 'inherit',
@@ -40,6 +50,8 @@ export default function WordPartner() {
   const [kvkNummer, setKvkNummer] = useState('');
   const [registratienummer, setRegistratienummer] = useState('');
   const [bestanden, setBestanden] = useState<Partial<Record<DocumentSleutel, File>>>({});
+  // "Mijn VOG is aangevraagd": aanmelden kan dan alvast, toelaten pas als de VOG er is.
+  const [vogInAanvraag, setVogInAanvraag] = useState(false);
   const [resultaat, setResultaat] = useState<{
     geaccepteerd: boolean;
     partnernummer: string | null;
@@ -118,7 +130,10 @@ export default function WordPartner() {
     form.set('registratienummer', cfg.registratie ? registratienummer : '');
     form.set('partnernummer', partnernummer);
     form.set('bedrijfswebsite', valstrik);
-    form.set('antwoorden', JSON.stringify(antwoorden));
+    form.set(
+      'antwoorden',
+      JSON.stringify(vogInAanvraag && !bestanden.vog ? { ...antwoorden, [VOG_IN_AANVRAAG_SLEUTEL]: 'Ja' } : antwoorden),
+    );
     for (const doc of cfg.documenten) {
       const f = bestanden[doc.sleutel];
       if (f) form.set(`doc_${doc.sleutel}`, f);
@@ -179,9 +194,18 @@ export default function WordPartner() {
               We nemen je aanmelding persoonlijk door en laten je binnen een paar dagen weten of je bent
               toegelaten. Je partnernummer is <strong style={{ fontFamily: 'monospace' }}>{nummer}</strong>.
             </p>
-            {resultaat && resultaat.redenen.length > 0 && (
+            {resultaat && resultaat.redenen.includes(VOG_IN_AANVRAAG_REDEN) && (
+              <p style={{ color: '#2B1B0E', marginTop: 12, fontSize: 16, lineHeight: 1.6, background: '#FFF8EE', border: '2px solid #F3E4C8', borderRadius: 14, padding: '12px 14px' }}>
+                <strong>Je VOG is in aanvraag.</strong> Zodra je hem hebt, mail je hem naar{' '}
+                <a href={`mailto:${HULP_EMAIL}`} style={{ color: '#B34500', fontWeight: 700 }}>{HULP_EMAIL}</a>, met je
+                partnernummer erbij. Daarna laten we je toe en kunnen we je aan klanten voorstellen. Tot dan
+                stellen we je nog niet voor.
+              </p>
+            )}
+            {resultaat && resultaat.redenen.filter((r) => r !== VOG_IN_AANVRAAG_REDEN).length > 0 && (
               <p style={{ color: '#6F5A48', marginTop: 12, fontSize: 15.5, lineHeight: 1.6 }}>
-                Nog niet compleet: {resultaat.redenen.join(', ')}. Je kunt dit later aanvullen via info@blijfsterk.nl.
+                Nog niet compleet: {resultaat.redenen.filter((r) => r !== VOG_IN_AANVRAAG_REDEN).join(', ')}. Je kunt
+                dit later aanvullen via <a href={`mailto:${HULP_EMAIL}`} style={{ color: '#B34500' }}>{HULP_EMAIL}</a>.
               </p>
             )}
             {resultaat && resultaat.redenen.length === 0 && resultaat.controle && (
@@ -295,6 +319,34 @@ export default function WordPartner() {
                 />
                 {bestanden[doc.sleutel] && (
                   <div style={{ fontSize: 15, color: '#2E7D32', marginTop: 4 }}>✓ {bestanden[doc.sleutel]!.name}</div>
+                )}
+                {doc.sleutel === 'vog' && !bestanden.vog && (
+                  <div style={{ marginTop: 10, background: '#FFFFFF', border: '1px solid #F3E4C8', borderRadius: 14, padding: '12px 14px' }}>
+                    <div style={{ fontSize: 15.5, lineHeight: 1.55, color: '#4A3624' }}>
+                      Nog geen VOG? Je vraagt hem aan bij Justis, de dienst van de overheid. Dat duurt meestal een
+                      paar weken.
+                    </div>
+                    <a
+                      href={VOG_AANVRAGEN_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontWeight: 700, fontSize: 16, color: '#B34500' }}
+                    >
+                      VOG aanvragen bij Justis (opent in een nieuw venster) ↗
+                    </a>
+                    <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', marginTop: 6, fontSize: 16, lineHeight: 1.5, cursor: 'pointer' }}>
+                      <input
+                        type="checkbox"
+                        checked={vogInAanvraag}
+                        onChange={(e) => setVogInAanvraag(e.target.checked)}
+                        style={{ width: 22, height: 22, marginTop: 2, flexShrink: 0, accentColor: '#E85D00' }}
+                      />
+                      <span>
+                        Mijn VOG is aangevraagd. Ik stuur hem na zodra ik hem heb. Ik begrijp dat ik pas aan
+                        klanten word voorgesteld als hij binnen is.
+                      </span>
+                    </label>
+                  </div>
                 )}
               </Veld>
             ))}

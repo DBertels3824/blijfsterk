@@ -146,3 +146,20 @@ h1, h2, h3 {
     background: #ffffff !important;
   }
 }
+
+/* Startpagina: volgorde van de zes blokjes en de knoppen bovenaan.
+   Breed: blokjes eerst, knoppen eronder. Telefoon: knoppen eerst. */
+.bs-hero-volgorde {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin-top: 30px;
+}
+.bs-hero-knoppen {
+  order: 2;
+}
+@media (max-width: 560px) {
+  .bs-hero-knoppen {
+    order: 0;
+  }
+}

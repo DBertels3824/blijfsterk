@@ -57,13 +57,24 @@ export const DOCUMENT_KORT: Record<DocumentSleutel, string> = {
   diploma: 'Diploma',
 };
 
+// Een VOG aanvragen duurt een paar weken. Een partner die hem nog niet heeft, kan zich
+// toch alvast aanmelden en aangeven dat de VOG is aangevraagd. Hij of zij wordt dan nog
+// NIET toegelaten en dus niet aan een klant voorgesteld: dat gebeurt pas als Dirk de VOG heeft.
+// De link gaat naar Justis, de dienst van het ministerie die de VOG afgeeft.
+export const VOG_AANVRAGEN_URL = 'https://www.justis.nl/producten/verklaring-omtrent-het-gedrag';
+export const VOG_IN_AANVRAAG_SLEUTEL = 'vog_in_aanvraag';
+export const VOG_IN_AANVRAAG_REDEN = 'VOG is in aanvraag (nog niet ontvangen)';
+
 const VOG: DocumentRegel = { sleutel: 'vog', label: 'Verklaring Omtrent het Gedrag (VOG), niet ouder dan 2 jaar', verplicht: true };
 const VERZEKERING: DocumentRegel = { sleutel: 'verzekering', label: 'Polisblad bedrijfs- of beroepsaansprakelijkheidsverzekering', verplicht: true };
 const EHBO: DocumentRegel = { sleutel: 'ehbo', label: 'EHBO-, BHV- of reanimatiecertificaat', verplicht: true };
 
 const ERVARING_VRAAG = (tekst: string): Vraag => ({ sleutel: 'ervaring_55plus', kort: 'Ervaring met 55-plussers', label: tekst, type: 'text', verplicht: true });
 const MOTIVATIE: Vraag = { sleutel: 'motivatie', kort: 'Motivatie', label: 'Waarom wil je je aansluiten bij Blijf Sterk?', type: 'textarea' };
-const REFERENTIES: Vraag = { sleutel: 'referenties', kort: 'Referenties', label: 'Referenties, website of links naar reviews (optioneel)', type: 'text' };
+// Eigen veld voor de website: zo kan Dirk bij het beoordelen meteen kijken wie het is.
+export const WEBSITE_SLEUTEL = 'website';
+const WEBSITE: Vraag = { sleutel: WEBSITE_SLEUTEL, kort: 'Website', label: 'Je website (als je die hebt)', type: 'text' };
+const REFERENTIES: Vraag = { sleutel: 'referenties', kort: 'Referenties', label: 'Referenties of links naar reviews (optioneel)', type: 'text' };
 const EHBO_VRAAG: Vraag = { sleutel: 'ehbo', kort: 'EHBO/BHV', label: 'Heb je een geldig EHBO- of BHV-certificaat?', type: 'ja-nee', verplicht: true };
 const VERZEKERING_VRAAG: Vraag = { sleutel: 'verzekering', kort: 'Aansprakelijkheidsverzekering', label: 'Heb je een eigen beroeps- of bedrijfsaansprakelijkheidsverzekering?', type: 'ja-nee', verplicht: true };
 
@@ -99,6 +110,7 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
       { sleutel: 'gezondheidsbeperkingen', kort: 'Omgang met gezondheidsbeperkingen', label: 'Hoe ga je om met deelnemers met gezondheidsbeperkingen, zoals hartklachten, artrose of evenwichtsproblemen?', type: 'textarea', verplicht: true },
       { sleutel: 'aanpak', kort: 'Aanpak / stijl', label: 'Beschrijf kort je aanpak en trainingsstijl.', type: 'textarea', verplicht: true },
       VERZEKERING_VRAAG,
+      WEBSITE,
       MOTIVATIE,
       REFERENTIES,
     ],
@@ -137,8 +149,9 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
       { sleutel: 'gezondheidsbeperkingen', kort: 'Omgang met gezondheidsbeperkingen', label: 'Hoe stem je je aanpak af op deelnemers met hartklachten, osteoporose, artrose of valangst?', type: 'textarea', verplicht: true },
       { ...EHBO_VRAAG, label: 'Heb je een geldig EHBO-, BHV- of reanimatiecertificaat?' },
       { ...VERZEKERING_VRAAG, label: 'Heb je een beroepsaansprakelijkheidsverzekering?' },
+      WEBSITE,
       MOTIVATIE,
-      { ...REFERENTIES, label: 'Referenties of website (optioneel)' },
+      { ...REFERENTIES, label: 'Referenties (optioneel)' },
     ],
   },
 
@@ -168,8 +181,9 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
       { sleutel: 'locatie', kort: 'Locatie', label: 'Waar ontvang je cliënten? (eigen praktijk, aan huis of anders)', type: 'text', verplicht: true },
       EHBO_VRAAG,
       { ...VERZEKERING_VRAAG, label: 'Heb je een beroepsaansprakelijkheidsverzekering?' },
+      WEBSITE,
       MOTIVATIE,
-      { ...REFERENTIES, label: 'Referenties of website (optioneel)' },
+      { ...REFERENTIES, label: 'Referenties (optioneel)' },
     ],
   },
 
@@ -200,8 +214,9 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
       { sleutel: 'producten', kort: 'Verkoop van producten', label: 'Verkoop je supplementen of andere producten aan cliënten? Zo ja, welke, en hoe maak je duidelijk wat je er zelf aan verdient?', type: 'textarea', verplicht: true },
       { sleutel: 'locatie', kort: 'Locatie', label: 'Werk je op locatie, aan huis of online?', type: 'text', verplicht: true },
       { ...VERZEKERING_VRAAG, label: 'Heb je een beroepsaansprakelijkheidsverzekering?' },
+      WEBSITE,
       MOTIVATIE,
-      { ...REFERENTIES, label: 'Referenties of website (optioneel)' },
+      { ...REFERENTIES, label: 'Referenties (optioneel)' },
     ],
   },
 
@@ -224,6 +239,7 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
       { sleutel: 'ehbo_aanwezig', kort: 'EHBO/BHV aanwezig', label: 'Is er tijdens openingstijden personeel met EHBO/BHV aanwezig?', type: 'ja-nee', verplicht: true },
       { sleutel: 'rustige_lessen', kort: 'Rustige lessen voor senioren', label: 'Bieden jullie rustige of aangepaste groepslessen aan buiten de spits, gericht op senioren?', type: 'textarea', verplicht: true },
       { sleutel: 'verzekering', kort: 'Aansprakelijkheidsverzekering', label: 'Beschikt de sportschool over een aansprakelijkheidsverzekering?', type: 'ja-nee', verplicht: true },
+      { ...WEBSITE, label: 'Website van de sportschool (als die er is)' },
       { sleutel: 'motivatie', kort: 'Motivatie', label: 'Waarom willen jullie je aansluiten bij Blijf Sterk?', type: 'textarea' },
     ],
   },

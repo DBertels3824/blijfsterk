@@ -41,7 +41,8 @@ const STAPPEN = [
   },
   {
     kop: 'Wij zoeken voor je',
-    tekst: `Dirk leest je aanvraag zelf. Wij zoeken trainers bij jou in de buurt en vragen na wie ze zijn. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken.`,
+    tekst: `Dirk leest je aanvraag zelf. Wij zoeken trainers bij jou in de buurt. Elke trainer laat ons eerst een VOG, een verzekering en een diploma zien. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken.`,
+    link: { href: '#veilig', label: 'Zo controleren wij een trainer ↓' },
   },
   {
     kop: 'Jij kiest',
@@ -83,6 +84,11 @@ export default function TrainerZoeken() {
               <span style={stapNummer} aria-hidden="true">{i + 1}</span>
               <h3 style={{ fontSize: 20, margin: '14px 0 0' }}>{s.kop}</h3>
               <p style={stapTekst}>{s.tekst}</p>
+              {'link' in s && s.link && (
+                <a href={s.link.href} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, marginTop: 4, fontWeight: 700, fontSize: 16, color: '#B34500' }}>
+                  {s.link.label}
+                </a>
+              )}
             </div>
           ))}
         </div>

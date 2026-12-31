@@ -38,7 +38,22 @@ function vraagLabel(type: string, sleutel: string): string {
     const vraag = PARTNERTYPEN[type].vragen.find((q) => q.sleutel === sleutel);
     if (vraag) return vraag.kort;
   }
+  if (sleutel === 'vog_in_aanvraag') return 'VOG in aanvraag';
   return sleutel;
+}
+
+// Maakt van een ingevuld webadres een veilige link. Alleen http en https; iets anders
+// (bijvoorbeeld javascript:) wordt geen link.
+function websiteLink(waarde: string): string | null {
+  const ruw = waarde.trim();
+  if (!ruw || /\s/.test(ruw)) return null;
+  const metProtocol = /^https?:\/\//i.test(ruw) ? ruw : `https://${ruw}`;
+  try {
+    const url = new URL(metProtocol);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && url.hostname.includes('.') ? url.href : null;
+  } catch {
+    return null;
+  }
 }
 
 function typeNaam(type: string): string {
@@ -200,7 +215,14 @@ export default function AanmeldingenAdmin() {
               <div style={{ marginTop: 14, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {Object.entries(a.antwoorden || {}).map(([sleutel, waarde]) => (
                   <div key={sleutel} style={{ fontSize: 15, background: '#FFF8EE', borderRadius: 12, padding: '8px 12px' }}>
-                    <span style={{ fontWeight: 700 }}>{vraagLabel(a.type, sleutel)}:</span> {waarde}
+                    <span style={{ fontWeight: 700 }}>{vraagLabel(a.type, sleutel)}:</span>{' '}
+                    {sleutel === 'website' && websiteLink(waarde) ? (
+                      <a href={websiteLink(waarde)!} target="_blank" rel="noopener noreferrer" style={{ color: '#B34500', fontWeight: 700 }}>
+                        {waarde} ↗
+                      </a>
+                    ) : (
+                      waarde
+                    )}
                   </div>
                 ))}
               </div>

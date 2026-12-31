@@ -86,29 +86,34 @@ export default function Home() {
             je het ook vol.
           </p>
 
-          <div style={{ marginTop: 28, display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-            <Link href="/trainer-zoeken" style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px" }}>
-              Vind een trainer bij jou in de buurt
-            </Link>
-            <Link
-              href="/oefeningen"
-              style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px", background: "#FFFFFF", color: "#B34500", border: "2px solid #FF8601", boxShadow: "none" }}
-            >
-              Bekijk de 12 oefeningen voor thuis
-            </Link>
+          {/* Breed scherm: eerst de zes blokjes, dan de knoppen. Op de telefoon staan de knoppen
+              bovenaan, anders moet je er te ver voor naar beneden (zie .bs-hero-volgorde). */}
+          <div className="bs-hero-volgorde">
+            <div className="bs-hero-knoppen">
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
+              <Link href="/trainer-zoeken" style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px" }}>
+                Vind een trainer bij jou in de buurt
+              </Link>
+              <Link
+                href="/oefeningen"
+                style={{ ...btnPrimary, minHeight: 62, fontSize: 19, padding: "10px 34px", background: "#FFFFFF", color: "#B34500", border: "2px solid #FF8601", boxShadow: "none" }}
+              >
+                Bekijk de 12 oefeningen voor thuis
+              </Link>
+            </div>
+            <p style={{ margin: "14px 0 0", fontSize: 16, color: "#6F5A48" }}>
+              Trainen met een trainer, alleen of in een groepje. Of thuis beginnen met het weekschema. Allebei zonder account.
+            </p>
+            </div>
+            <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: 0, textAlign: "left" }}>
+              {HERO_PUNTEN.map((p) => (
+                <li key={p.kop} style={{ background: "#FFFFFF", border: "1px solid #F3E4C8", borderRadius: 20, padding: "18px 18px 20px" }}>
+                  <strong style={{ display: "block", fontSize: 18, lineHeight: 1.25, color: "#B34500" }}>{p.kop}</strong>
+                  <span style={{ display: "block", marginTop: 6, fontSize: 16, lineHeight: 1.5, color: "#4A3624" }}>{p.tekst}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p style={{ margin: "14px 0 0", fontSize: 16, color: "#6F5A48" }}>
-            Trainen met een trainer, alleen of in een groepje. Of thuis beginnen met het weekschema. Allebei zonder account.
-          </p>
-
-          <ul className="bs-hero-punten" style={{ listStyle: "none", padding: 0, margin: "30px 0 0", textAlign: "left" }}>
-            {HERO_PUNTEN.map((p) => (
-              <li key={p.kop} style={{ background: "#FFFFFF", border: "1px solid #F3E4C8", borderRadius: 20, padding: "18px 18px 20px" }}>
-                <strong style={{ display: "block", fontSize: 18, lineHeight: 1.25, color: "#B34500" }}>{p.kop}</strong>
-                <span style={{ display: "block", marginTop: 6, fontSize: 16, lineHeight: 1.5, color: "#4A3624" }}>{p.tekst}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div style={{ position: "relative" }}>
@@ -182,7 +187,7 @@ export default function Home() {
           <ol style={{ listStyle: "none", padding: 0, margin: "24px auto 0", maxWidth: 560, textAlign: "left", display: "flex", flexDirection: "column", gap: 14 }}>
             {[
               "Je vertelt waar je woont en wat je wilt.",
-              "Wij zoeken trainers bij jou in de buurt en vragen na wie ze zijn.",
+              "Wij zoeken trainers bij jou in de buurt. Elke trainer laat ons eerst een VOG, een verzekering en een diploma zien.",
               "Je krijgt hooguit drie trainers te zien. Jij kiest met wie je kennismaakt.",
             ].map((tekst, i) => (
               <li key={tekst} style={{ display: "flex", gap: 14, alignItems: "center", fontSize: 17.5, lineHeight: 1.5, color: "#2B1B0E" }}>
@@ -211,6 +216,9 @@ export default function Home() {
           <p style={{ margin: "22px 0 0", fontSize: 16.5, color: "#6F5A48" }}>Aanvragen kost je niets en je zit nergens aan vast.</p>
           <p style={{ margin: "8px 0 0" }}>
             <Link href="/trainer-zoeken" style={kaartLink}>Lees hoe het werkt en vraag een trainer aan →</Link>
+          </p>
+          <p style={{ margin: 0 }}>
+            <Link href="/trainer-zoeken#veilig" style={kaartLink}>Zo controleren wij een trainer →</Link>
           </p>
         </div>
       </section>

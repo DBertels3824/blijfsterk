@@ -4,7 +4,7 @@
 // Welke vragen, documenten en registraties per beroep gelden staat in
 // lib/partnertypen.ts.
 
-import { DOCUMENT_KORT, PARTNERTYPEN, type PartnerType } from '@/lib/partnertypen';
+import { DOCUMENT_KORT, PARTNERTYPEN, VOG_IN_AANVRAAG_REDEN, VOG_IN_AANVRAAG_SLEUTEL, type PartnerType } from '@/lib/partnertypen';
 
 export type { DocumentSleutel } from '@/lib/partnertypen';
 
@@ -54,7 +54,11 @@ export function beoordeel(invoer: {
   if (!kvkGeldig(invoer.kvkNummer)) redenen.push('KvK-nummer ontbreekt of is geen 8 cijfers');
 
   for (const doc of cfg.documenten) {
-    if (doc.verplicht && !invoer.documenten[doc.sleutel]) redenen.push(`${DOCUMENT_KORT[doc.sleutel]} ontbreekt`);
+    if (!doc.verplicht || invoer.documenten[doc.sleutel]) continue;
+    // Een aangevraagde VOG is nog geen VOG: de aanmelding blijft onvolledig en wordt niet
+    // automatisch toegelaten. De reden zegt alleen eerlijker wat er aan de hand is.
+    if (doc.sleutel === 'vog' && invoer.antwoorden[VOG_IN_AANVRAAG_SLEUTEL] === 'Ja') redenen.push(VOG_IN_AANVRAAG_REDEN);
+    else redenen.push(`${DOCUMENT_KORT[doc.sleutel]} ontbreekt`);
   }
 
   if (cfg.registratie) {
