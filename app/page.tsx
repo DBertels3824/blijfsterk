@@ -57,8 +57,8 @@ const kaartTekst: CSSProperties = {
 // Onze werkwijze in het kort, direct onder de hoofdknop. Alleen wat we echt doen
 // (zie de controles op /trainer-zoeken). Geen sterren of cijfers: die bestaan nog niet.
 const WERKWIJZE = [
-  { kop: "Dirk leest je aanvraag zelf", tekst: "Geen computer die kiest. Een mens kijkt wat bij jou past." },
-  { kop: "Elke trainer is nagekeken", tekst: "Eerst een VOG, een verzekering en een diploma. Dan pas stellen wij iemand voor." },
+  { kop: "Wij lezen je aanvraag zelf", tekst: "Een mens kijkt wat bij jou past. Geen automaat." },
+  { kop: "Wij controleren elke trainer zelf", tekst: "Eerst een VOG, een verzekering en een diploma. Dan pas stellen wij iemand voor." },
   { kop: "Jij kiest, uit hooguit drie", tekst: "Je ziet wie het zijn en kiest zelf met wie je kennismaakt." },
   { kop: "Je zit nergens aan vast", tekst: "Aanvragen kost niets. Je hoort van ons bij elke stap." },
 ];
@@ -83,11 +83,11 @@ export default function Home() {
       <section style={{ maxWidth: 1140, margin: "0 auto", padding: "36px 24px 56px", textAlign: "center" }}>
         <p style={{ margin: 0, fontWeight: 700, fontSize: 16, color: "#B34500" }}>Voor iedereen van 55 jaar en ouder</p>
         <h1 style={{ fontSize: "clamp(34px, 6vw, 60px)", lineHeight: 1.05, margin: "10px 0 0", fontWeight: 800, letterSpacing: "-0.015em" }}>
-          Blijf de baas over je eigen dag.
-          <span className="bs-kop-merk" style={{ display: "block", color: "#2B1B0E", fontSize: "1.22em", lineHeight: 1.15, marginTop: "0.28em" }}>
-            {/* Het hart uit het logo: tilt zichzelf op en klopt daarna rustig. Alleen versiering. */}
+          Sterk blijven doe je niet alleen.
+          {/* Tweede regel: het merk als afzender van de belofte. Het hart tilt zichzelf op en klopt rustig. */}
+          <span className="bs-kop-merk" style={{ display: "block", color: "#2B1B0E", fontSize: "0.62em", lineHeight: 1.25, marginTop: "0.5em", letterSpacing: 0 }}>
             <span className="bs-hart" aria-hidden="true" />
-            Blijf <span className="bs-streep">Sterk.</span>
+            <span className="bs-streep">Blijf Sterk</span> zoekt de trainer die bij je past.
           </span>
         </h1>
 
@@ -172,51 +172,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ZO WERKT HET */}
-      <section style={{ background: "#FFFFFF", borderTop: "1px solid #F3E4C8", borderBottom: "1px solid #F3E4C8", padding: "52px 24px" }}>
-        <div style={{ maxWidth: 820, margin: "0 auto", textAlign: "center" }}>
-          <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", margin: 0 }}>Wij zoeken de trainer. Jij kiest.</h2>
-          <ol style={{ listStyle: "none", padding: 0, margin: "24px auto 0", maxWidth: 560, textAlign: "left", display: "flex", flexDirection: "column", gap: 14 }}>
-            {[
-              "Je vertelt waar je woont en wat je wilt.",
-              "Wij zoeken trainers bij jou in de buurt. Elke trainer laat ons eerst een VOG, een verzekering en een diploma zien.",
-              "Je krijgt hooguit drie trainers te zien. Jij kiest met wie je kennismaakt.",
-            ].map((tekst, i) => (
-              <li key={tekst} style={{ display: "flex", gap: 14, alignItems: "center", fontSize: 17.5, lineHeight: 1.5, color: "#2B1B0E" }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    flexShrink: 0,
-                    width: 44,
-                    height: 44,
-                    borderRadius: 999,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    background: "linear-gradient(135deg,#FFBE0A,#FF8601)",
-                    color: "#3A1E00",
-                    fontWeight: 800,
-                    fontSize: 19,
-                  }}
-                >
-                  {i + 1}
-                </span>
-                {tekst}
-              </li>
-            ))}
-          </ol>
-          <p style={{ margin: "22px 0 0", fontSize: 16.5, color: "#6F5A48" }}>Aanvragen kost je niets en je zit nergens aan vast.</p>
-          <p style={{ margin: "8px 0 0" }}>
-            <Link href="/trainer-zoeken" style={kaartLink}>Lees hoe het werkt en vraag een trainer aan →</Link>
-          </p>
-          <p style={{ margin: 0 }}>
-            <Link href="/trainer-zoeken#veilig" style={kaartLink}>Zo controleren wij een trainer →</Link>
-          </p>
-        </div>
-      </section>
-
       {/* THUIS BEGINNEN */}
-      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "56px 24px 64px" }}>
+      <section style={{ maxWidth: 1140, margin: "0 auto", padding: "8px 24px 64px" }}>
         <h2 style={{ fontSize: "clamp(24px, 3.4vw, 32px)", margin: "0 0 24px", textAlign: "center" }}>Vandaag al beginnen? Dat kan thuis.</h2>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 20 }}>
           <div style={card}>
