@@ -31,11 +31,14 @@ export default function JuridischePagina({
   label,
   titel,
   intro,
+  versie,
   children,
 }: {
   label: string;
   titel: string;
   intro: string;
+  // Eigen versiedatum van deze pagina; zonder geldt de gezamenlijke datum.
+  versie?: string;
   children: ReactNode;
 }) {
   return (
@@ -57,7 +60,7 @@ export default function JuridischePagina({
         {titel}
       </h1>
       <p style={{ ...alinea, color: '#4A3624', marginTop: 16 }}>{intro}</p>
-      <p style={{ fontSize: 15, color: '#6F5A48', margin: 0 }}>Versie: {JURIDISCH_VERSIE}</p>
+      <p style={{ fontSize: 15, color: '#6F5A48', margin: 0 }}>Versie: {versie ?? JURIDISCH_VERSIE}</p>
 
       {JURIDISCH_CONCEPT && (
         <div
