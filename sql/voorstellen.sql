@@ -2,7 +2,7 @@
 -- Dirk koppelt hooguit 3 trainers aan een aanvraag. De klant kiest er één.
 -- De trainer ziet de gegevens van de klant pas nadat hij de kennismaking heeft
 -- aangenomen én betaald. Dat wordt hier in de database afgedwongen, niet in de pagina.
--- STAND: nog NIET uitgevoerd in Supabase.
+-- STAND: uitgevoerd in Supabase op 31 dec 2026 (migratie "voorstellen").
 
 -- 1. Profielvelden die de trainer zelf invult.
 alter table public.trainers

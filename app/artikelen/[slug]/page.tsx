@@ -65,6 +65,34 @@ export default async function ArtikelPagina({ params }: ArtikelProps) {
         ))}
       </div>
 
+      {artikel.bronnen && artikel.bronnen.length > 0 && (
+        <section style={{ marginTop: 24 }}>
+          <h2 style={{ fontSize: 19, margin: "0 0 8px" }}>Bronnen</h2>
+          <ul style={{ margin: 0, paddingLeft: 22, fontSize: 16, lineHeight: 1.6, color: "#2B1B0E" }}>
+            {artikel.bronnen.map((bron) => (
+              <li key={bron.url} style={{ marginTop: 6 }}>
+                <a
+                  href={bron.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: "#B34500", fontWeight: 700, overflowWrap: "anywhere" }}
+                >
+                  {bron.titel}
+                </a>
+                <span style={{ color: "#6F5A48" }}>
+                  {" "}
+                  {bron.uitgever}, {bron.jaar}.
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p style={{ fontSize: 16, lineHeight: 1.6, color: "#6F5A48", margin: "14px 0 0" }}>
+            Dit artikel geeft algemene informatie en is geen medisch advies. Twijfel je, ben je ziek of gebruik je
+            medicijnen? Overleg dan met je huisarts.
+          </p>
+        </section>
+      )}
+
       <Link
         href="/oefeningen"
         style={{
@@ -74,6 +102,15 @@ export default async function ArtikelPagina({ params }: ArtikelProps) {
         }}
       >
         Bekijk de oefeningen
+      </Link>
+      <Link
+        href="/trainer-zoeken"
+        style={{
+          display: "flex", alignItems: "center", justifyContent: "center", minHeight: 52, marginTop: 8,
+          fontWeight: 700, fontSize: 16, color: "#B34500", textAlign: "center",
+        }}
+      >
+        Liever met begeleiding? Zoek een trainer bij jou in de buurt
       </Link>
     </article>
   );
