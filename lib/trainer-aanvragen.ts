@@ -44,3 +44,34 @@ export function vormLabel(vorm: string): string {
 export function statusLabel(status: string): string {
   return STATUSSEN.find((s) => s.waarde === status)?.label ?? status;
 }
+
+// De bevestiging die de bezoeker per mail krijgt na een aanvraag. Eén tekst op één plek:
+// de site verstuurt hem (zodra de maildienst werkt) en Dirk kan hem vanaf de beheerpagina
+// in zijn eigen mailprogramma openen.
+export function bevestigingOnderwerp(): string {
+  return 'Je aanvraag bij Blijf Sterk is binnen';
+}
+
+export function bevestigingTekst(
+  a: Pick<TrainerAanvraag, 'naam' | 'plaats' | 'vorm' | 'wens' | 'email' | 'telefoon'>,
+  siteUrl: string,
+): string {
+  const regels = [
+    `Naam: ${a.naam}`,
+    `Woonplaats: ${a.plaats}`,
+    `Hoe wil je trainen: ${vormLabel(a.vorm)}`,
+    `Wat wil je bereiken: ${a.wens || 'niet ingevuld'}`,
+    `E-mailadres: ${a.email}`,
+    `Telefoon: ${a.telefoon || 'niet ingevuld'}`,
+  ];
+  return [
+    `Beste ${a.naam},`,
+    'Dank je wel voor je aanvraag. Die is goed bij ons binnengekomen.',
+    `Dit heb je ingevuld:\n${regels.join('\n')}`,
+    `Hoe gaat het verder?\nDirk leest je aanvraag zelf. Wij zoeken trainers bij jou in de buurt. Elke trainer laat ons eerst een VOG, een verzekering en een diploma zien. Je krijgt hooguit ${MAX_VOORSTELLEN} trainers te zien en kiest zelf met wie je kennismaakt. We zoeken hooguit ${ZOEKTIJD_WEKEN} weken. Je hoort van ons, ook als we niemand vinden.`,
+    'Aanvragen kost je niets en je zit nergens aan vast.',
+    `Klopt er iets niet, of wil je je aanvraag intrekken? Beantwoord dan deze mail.`,
+    `Onze voorwaarden: ${siteUrl}/voorwaarden\nHoe wij met je gegevens omgaan: ${siteUrl}/privacy\nZo controleren wij een trainer: ${siteUrl}/trainer-zoeken#veilig`,
+    'Hartelijke groet,\nDirk\nBlijf Sterk',
+  ].join('\n\n');
+}

@@ -15,8 +15,9 @@ const SITE_LINKS = [
   { href: '/oefeningen', label: 'Thuis trainen' },
   { href: '/artikelen', label: 'Artikelen' },
   { href: '/winkel', label: 'Winkel' },
-  { href: '/word-partner', label: 'Voor trainers' },
-  { href: '/hulp', label: 'Hulp' },
+  // 'Voor trainers' (/word-partner) staat bewust niet in het menu: een trainer krijgt
+  // de link in zijn uitnodiging. De pagina zelf bestaat nog.
+  // 'Hulp' staat alleen nog in de voettekst (besluit Dirk, 31 dec 2026).
 ];
 
 // Inloggen is er alleen nog voor trainers en andere partners.

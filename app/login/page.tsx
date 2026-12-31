@@ -355,8 +355,7 @@ export default function LoginPage() {
               Je krijgt dan een e-mail met een link om een nieuw wachtwoord te kiezen.
             </p>
             <p style={{ margin: '0 0 14px' }}>
-              <strong>E-mailadres kwijt?</strong> Vraag een zoon, dochter of iemand anders uit je omgeving om even
-              mee te kijken. Samen is het zo gevonden.
+              <strong>E-mailadres kwijt?</strong> Je logt in met het e-mailadres van je aanmelding.
             </p>
             <p style={{ margin: '0 0 14px' }}>
               <strong>Kom je er niet uit?</strong> Stuur ons een berichtje, dan helpen we je verder.{' '}

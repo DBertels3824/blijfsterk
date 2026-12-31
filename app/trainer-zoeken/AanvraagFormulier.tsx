@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import type { CSSProperties, FormEvent } from 'react';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
 import { VORMEN, ZOEKTIJD_WEKEN, type AanvraagVorm } from '@/lib/trainer-aanvragen';
 
 const veld: CSSProperties = {
@@ -24,6 +23,7 @@ const label: CSSProperties = { display: 'block', fontWeight: 700, fontSize: 16, 
 const hulp: CSSProperties = { display: 'block', fontWeight: 400, fontSize: 15, color: '#6F5A48', marginTop: 2 };
 
 export default function AanvraagFormulier() {
+  const [mailVerstuurd, setMailVerstuurd] = useState(false);
   const [naam, setNaam] = useState('');
   const [plaats, setPlaats] = useState('');
   const [vorm, setVorm] = useState<AanvraagVorm>('weet_niet');
@@ -52,23 +52,26 @@ export default function AanvraagFormulier() {
       setFout('Zet een vinkje bij de toestemming. Zonder kunnen we niet voor je zoeken.');
       return;
     }
-    if (website) {
-      setVerstuurd(true);
-      return;
-    }
     setBezig(true);
-    const { error } = await supabase.from('trainer_aanvragen').insert({
-      naam: naam.trim(),
-      plaats: plaats.trim(),
-      vorm,
-      wens: wens.trim() || null,
-      email: email.trim(),
-      telefoon: telefoon.trim() || null,
-      toestemming: true,
-    });
+    // De server slaat de aanvraag op en stuurt de bevestiging per mail.
+    let gelukt = false;
+    let melding = '';
+    try {
+      const res = await fetch('/api/trainer-aanvraag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ naam, plaats, vorm, wens, email, telefoon, website, toestemming: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      gelukt = res.ok && data.ok === true;
+      melding = data.fout || '';
+      setMailVerstuurd(data.mail === true);
+    } catch {
+      gelukt = false;
+    }
     setBezig(false);
-    if (error) {
-      setFout('Het versturen lukte niet. Probeer het nog eens, of stuur een bericht via Hulp.');
+    if (!gelukt) {
+      setFout(melding || 'Het versturen lukte niet. Probeer het nog eens, of stuur een bericht via Hulp.');
       return;
     }
     setVerstuurd(true);
@@ -82,6 +85,7 @@ export default function AanvraagFormulier() {
       >
         <h2 style={{ fontSize: 24, margin: 0 }}>Je aanvraag is binnen. Dank je wel.</h2>
         <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '12px 0 0' }}>
+          {mailVerstuurd ? 'We hebben je een e-mail gestuurd met wat je hebt ingevuld. ' : ''}
           Dirk leest je aanvraag zelf. Je krijgt bericht per e-mail zodra we iets voor je hebben. We zoeken
           hooguit {ZOEKTIJD_WEKEN} weken.
         </p>

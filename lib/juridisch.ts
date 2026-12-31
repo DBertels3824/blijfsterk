@@ -36,6 +36,18 @@ export const TARIEVEN = {
   partnerabonnementPerMaand: 29,
   // Eenmalig inschrijfgeld voor partners, na toelating (besloten 13 okt 2026).
   inschrijfgeld: 25,
+  // Nieuwe matchvergoeding per klant ("klein beginnen", besluit Dirk 30 dec 2026).
+  // Bedragen EXCLUSIEF btw. Kennismaking: als de trainer de kennismaking aanneemt.
+  // Vervolg: als klant en trainer na twee weken allebei zeggen dat ze verder gaan.
+  kennismaking: 17.5,
+  vervolg: 50,
   // Geldt voor trainers én sportscholen (besloten 13 okt 2026: sportscholen
   // betalen dezelfde matchvergoeding; de ledenbonus uit het partnerplan vervalt).
 };
+
+// Van een bedrag zonder btw (in euro) naar wat de partner betaalt, in centen.
+// Bij vrijstelling (kleineondernemersregeling) komt er geen btw bij.
+export function inclBtwCent(exclEuro: number): number {
+  const factor = ONDERNEMING.btwVrijgesteld ? 1 : 1 + BTW_PERCENTAGE / 100;
+  return Math.round(exclEuro * 100 * factor);
+}

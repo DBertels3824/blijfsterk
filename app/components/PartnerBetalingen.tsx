@@ -16,6 +16,7 @@ type Betaling = {
   status: string;
   betaald_op: string | null;
   aangemaakt_op: string;
+  factuurnummer: string | null;
 };
 
 const card: React.CSSProperties = {
@@ -47,7 +48,7 @@ export default function PartnerBetalingen({ trainerIds }: { trainerIds: string[]
     if (trainerIds.length === 0) return;
     const { data } = await supabase
       .from('betalingen')
-      .select('id, partnernummer, soort, omschrijving, bedrag_cent, status, betaald_op, aangemaakt_op')
+      .select('id, partnernummer, soort, omschrijving, bedrag_cent, status, betaald_op, aangemaakt_op, factuurnummer')
       .in('trainer_id', trainerIds)
       .order('aangemaakt_op', { ascending: false });
     setLijst((data as Betaling[]) || []);
@@ -142,6 +143,11 @@ export default function PartnerBetalingen({ trainerIds }: { trainerIds: string[]
               <div>
                 <div style={{ fontWeight: 600, fontSize: 16 }}>{b.omschrijving}</div>
                 <div style={{ fontSize: 15, color: '#2E7D32', marginTop: 2 }}>{b.status === 'gratis' ? 'Gratis' : 'Betaald'} op {b.betaald_op ? datum(b.betaald_op) : '–'} · {b.partnernummer}</div>
+                {b.factuurnummer && (
+                  <a href={`/factuur/${b.id}`} style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontWeight: 700, fontSize: 16, color: '#B34500' }}>
+                    Bekijk factuur {b.factuurnummer} →
+                  </a>
+                )}
               </div>
               <div style={{ fontWeight: 700, color: '#6F5A48' }}>{euro(b.bedrag_cent)}</div>
             </div>

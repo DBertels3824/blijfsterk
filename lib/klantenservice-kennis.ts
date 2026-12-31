@@ -44,7 +44,9 @@ EEN TRAINER VOOR BEZOEKERS
 - Een trainer krijgt van elke betaling aan Blijf Sterk een factuur.
 
 PARTNERS (TRAINERS, FYSIOTHERAPEUTEN, SPORTMASSEURS, VOEDINGSDESKUNDIGEN, SPORTSCHOLEN)
-- Aanmelden kan via Voor trainers in het menu (/word-partner). Aanmelden is gratis.
+- Aanmelden gaat op uitnodiging. Een trainer krijgt van Dirk een persoonlijke link naar het aanmeldformulier. Er staat geen aanmeldknop in het menu. Wil een trainer zich aanmelden zonder uitnodiging: noteer naam, plaats en e-mailadres en geef het door aan Dirk. Aanmelden is gratis.
+- Een trainer die al via Blijf Sterk werkt, logt in via Inloggen voor trainers. Hij of zij ziet daar: het aantal klanten, de gesprekken met klanten, de afrekeningen en facturen, en beoordelingen als die er zijn.
+- Bij een nieuwe aanvraag in de buurt krijgen trainers die al bij Blijf Sterk zijn aangesloten voorrang boven nieuwe trainers. De bezoeker kiest altijd zelf.
 - Gevraagd wordt: een KvK-nummer, een Verklaring Omtrent het Gedrag (VOG), een polisblad van de aansprakelijkheidsverzekering, en een bewijs van vakbekwaamheid. Een EHBO-, BHV- of reanimatiecertificaat is nodig voor trainers, fysiotherapeuten, sportmasseurs en sportscholen, niet voor voedingsdeskundigen. Fysiotherapeuten geven hun BIG-nummer, dat Dirk zelf controleert. Trainers, sportmasseurs en voedingsdeskundigen geven een registratienummer of een diploma.
 - Is alles compleet en kloppend, dan volgt toelating. Soms kijkt Dirk zelf mee; dat duurt een paar dagen.
 - Na toelating maak je een account met hetzelfde e-mailadres als je aanmelding. Daarna betaal je eenmalig €25 inschrijfgeld in je dashboard. Pas daarna ben je zichtbaar voor gebruikers. Dirk bepaalt of het inschrijfgeld in een bijzonder geval kwijtgescholden wordt. Beloof dat niet.
