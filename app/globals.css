@@ -133,3 +133,16 @@ h1, h2, h3 {
   from { background-size: 0% 0.14em; }
   to { background-size: 100% 0.14em; }
 }
+
+/* Factuur afdrukken: alleen de factuur zelf, zonder menu, voettekst en knoppen. */
+@media print {
+  header,
+  footer,
+  nav,
+  .bs-niet-afdrukken {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

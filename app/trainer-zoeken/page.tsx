@@ -49,6 +49,18 @@ const STAPPEN = [
   },
 ];
 
+// Wat wij van een trainer vragen voordat we hem of haar voorstellen.
+// Alleen wat echt gevraagd wordt (zie lib/partnertypen.ts). Geen sterren of cijfers:
+// beoordelingen bestaan nog niet.
+const CONTROLES = [
+  'Een Verklaring Omtrent het Gedrag (VOG), niet ouder dan twee jaar.',
+  'Een aansprakelijkheidsverzekering.',
+  'Een diploma of registratie in het vak.',
+  'Een EHBO-, BHV- of reanimatiecertificaat.',
+  'Een inschrijving bij de Kamer van Koophandel.',
+  'Een kleine betaling via de bank, voordat de trainer jouw gegevens krijgt. Zo weten we dat er een echt mens met een eigen bankrekening achter zit.',
+];
+
 export default function TrainerZoeken() {
   return (
     <div>
@@ -78,11 +90,46 @@ export default function TrainerZoeken() {
 
       <section id="aanvragen" style={{ maxWidth: 620, margin: '0 auto', padding: '36px 24px 24px' }}>
         <AanvraagFormulier />
+        <p style={{ margin: '14px 0 0', fontSize: 16, textAlign: 'center' }}>
+          <a href="#veilig" style={{ color: '#B34500', fontWeight: 700, display: 'inline-flex', alignItems: 'center', minHeight: 44 }}>
+            Lees hoe wij trainers controleren ↓
+          </a>
+        </p>
+      </section>
+
+      <section id="veilig" style={{ maxWidth: 620, margin: '0 auto', padding: '8px 24px 28px', scrollMarginTop: 90 }}>
+        <div style={{ background: '#FFFFFF', border: '1px solid #F3E4C8', borderRadius: 24, padding: '26px 24px' }}>
+          <h2 style={{ fontSize: 24, margin: 0 }}>Zo letten wij op wie je ontmoet</h2>
+          <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '10px 0 0' }}>
+            Je laat iemand dichtbij komen. Daarom vragen wij elke trainer eerst om bewijs. Dirk kijkt elke
+            aanmelding zelf na.
+          </p>
+          <ul style={{ listStyle: 'disc', margin: '12px 0 0', paddingLeft: 22, color: '#2B1B0E', fontSize: 16.5, lineHeight: 1.65 }}>
+            {CONTROLES.map((c) => (
+              <li key={c} style={{ marginTop: 6 }}>{c}</li>
+            ))}
+          </ul>
+          <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '14px 0 0' }}>
+            Na twee weken vragen wij jou hoe het gaat. Horen wij klachten over een trainer, dan stellen wij
+            die niet meer voor.
+          </p>
+
+          <h3 style={{ fontSize: 20, margin: '22px 0 0' }}>Wat wij niet kunnen beloven</h3>
+          <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '8px 0 0' }}>
+            Wij doen ons best, maar wij kunnen niet voor een trainer instaan. De afspraken over de training,
+            de prijs en de plek maak je zelf met de trainer. Blijf Sterk brengt jullie met elkaar in contact
+            en is geen partij bij die afspraken.
+          </p>
+          <p style={{ color: '#4A3624', fontSize: 17, lineHeight: 1.65, margin: '10px 0 0' }}>
+            Voelt iets niet goed? Stop dan, en laat het ons weten via{' '}
+            <a href="/hulp" style={{ color: '#B34500', fontWeight: 700 }}>Hulp</a>.
+          </p>
+        </div>
       </section>
 
       <section style={{ maxWidth: 620, margin: '0 auto', padding: '8px 24px 64px' }}>
         <h2 style={{ fontSize: 22, margin: '0 0 6px' }}>Goed om te weten</h2>
-        <ul style={{ margin: 0, paddingLeft: 22, color: '#4A3624', fontSize: 16, lineHeight: 1.7 }}>
+        <ul style={{ listStyle: 'disc', margin: 0, paddingLeft: 22, color: '#4A3624', fontSize: 16, lineHeight: 1.7 }}>
           <li>Aanvragen kost je niets en je zit nergens aan vast.</li>
           <li>Wat een trainer rekent, zie je bij de voorstellen. Dat spreek je daarna samen af.</li>
           <li>Je krijgt van ons bericht per e-mail, bij elke stap.</li>

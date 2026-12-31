@@ -21,6 +21,8 @@ type Betaling = {
   mollie_id: string | null;
   betaald_op: string | null;
   aangemaakt_op: string;
+  factuurnummer: string | null;
+  factuur_verstuurd_op: string | null;
 };
 
 const SOORTEN = [
@@ -122,6 +124,20 @@ export default function BetalingenAdmin() {
     await laad();
   }
 
+  // De factuur gaat normaal vanzelf weg na de betaling. Deze knop is voor als dat niet lukte.
+  async function stuurFactuur(b: Betaling) {
+    setMelding('');
+    const { data: { session } } = await supabase.auth.getSession();
+    const res = await fetch('/api/betalingen/factuur', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
+      body: JSON.stringify({ betalingId: b.id }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setMelding(res.ok ? data.melding || 'Factuur verstuurd.' : data.fout || 'Factuur sturen is niet gelukt.');
+    await laad();
+  }
+
   const gefilterd = useMemo(() => lijst.filter((b) => !filterStatus || b.status === filterStatus), [lijst, filterStatus]);
   const totaalBetaald = lijst.filter((b) => b.status === 'betaald').reduce((s, b) => s + b.bedrag_cent, 0);
   const totaalOpen = lijst.filter((b) => b.status === 'open' || b.status === 'wacht_op_betaling').reduce((s, b) => s + b.bedrag_cent, 0);
@@ -182,11 +198,28 @@ export default function BetalingenAdmin() {
                 <div style={{ fontSize: 15, color: '#6F5A48', marginTop: 2 }}>
                   {b.omschrijving} · {datum(b.aangemaakt_op)}{b.betaald_op ? ` · betaald ${datum(b.betaald_op)}` : ''}{b.mollie_id ? ` · ${b.mollie_id}` : ''}
                 </div>
+                {b.status === 'betaald' && (
+                  <div style={{ fontSize: 15, color: b.factuur_verstuurd_op ? '#2E7D32' : '#9E5A18', marginTop: 2, fontWeight: 700 }}>
+                    {b.factuur_verstuurd_op
+                      ? `Factuur ${b.factuurnummer} verstuurd op ${datum(b.factuur_verstuurd_op)}`
+                      : b.factuurnummer
+                        ? `Factuur ${b.factuurnummer} gemaakt, nog niet verstuurd`
+                        : 'Nog geen factuur verstuurd'}
+                    {b.factuurnummer && (
+                      <a href={`/factuur/${b.id}`} style={{ color: '#B34500', marginLeft: 10 }}>Bekijk</a>
+                    )}
+                  </div>
+                )}
               </div>
               <div style={{ fontWeight: 800, color: '#B34500' }}>{euro(b.bedrag_cent)}</div>
               <div style={{ fontWeight: 700, fontSize: 15, color: statusKleur[b.status] || '#6F5A48', minWidth: 120 }}>{b.status.replace(/_/g, ' ')}</div>
               {b.status !== 'betaald' && b.status !== 'gratis' && b.status !== 'geannuleerd' && (
                 <button onClick={() => annuleer(b)} style={{ ...knop, background: '#FFFFFF', border: '2px solid #F3E4C8', color: '#6F5A48', minHeight: 36, fontSize: 15 }}>Annuleer</button>
+              )}
+              {b.status === 'betaald' && (
+                <button onClick={() => stuurFactuur(b)} style={{ ...knop, background: '#FFFFFF', border: '2px solid #F3E4C8', color: '#B34500', minHeight: 36, fontSize: 15 }}>
+                  {b.factuur_verstuurd_op ? 'Factuur opnieuw sturen' : 'Factuur sturen'}
+                </button>
               )}
               {b.status !== 'betaald' && b.status !== 'gratis' && (
                 <button onClick={() => kwijtschelden(b)} style={{ ...knop, background: '#FFFFFF', border: '2px solid #F3E4C8', color: '#2E7D32', minHeight: 36, fontSize: 15 }}>Kwijtschelden</button>

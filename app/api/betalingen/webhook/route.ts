@@ -3,6 +3,7 @@ import { createClient } from '@supabase/supabase-js';
 import { haalBetaling, naarOnzeStatus, isMollieIngesteld } from '@/lib/mollie';
 import { openGesprek } from '@/lib/gesprekken';
 import { INSCHRIJFGELD_SOORT, maakZichtbaar } from '@/lib/partners';
+import { maakEnStuurFactuur } from '@/lib/factuur-versturen';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,7 +36,7 @@ export async function POST(req: Request) {
         bijgewerkt_op: new Date().toISOString(),
       })
       .eq('mollie_id', mollieId)
-      .select('gesprek_id, soort, trainer_id')
+      .select('id, gesprek_id, soort, trainer_id')
       .maybeSingle();
 
     // Matchvergoeding betaald → het gesprek tussen gebruiker en trainer gaat open.
@@ -46,6 +47,14 @@ export async function POST(req: Request) {
     // Inschrijfgeld betaald → de partner wordt zichtbaar voor gebruikers.
     if (status === 'betaald' && rij?.soort === INSCHRIJFGELD_SOORT && rij.trainer_id) {
       await maakZichtbaar(service, rij.trainer_id);
+    }
+
+    // Betaald → de partner krijgt een factuur per mail. Lukt dat niet (bijvoorbeeld omdat de
+    // maildienst of de bedrijfsgegevens nog niet zijn ingesteld), dan blijft de betaling gewoon
+    // staan; de beheerder kan de factuur later sturen vanaf /admin/betalingen.
+    if (status === 'betaald' && rij?.id) {
+      const factuur = await maakEnStuurFactuur(service, rij.id);
+      if (!factuur.ok) console.error('Factuur na betaling niet verstuurd:', factuur.melding);
     }
 
     return NextResponse.json({ ok: true });

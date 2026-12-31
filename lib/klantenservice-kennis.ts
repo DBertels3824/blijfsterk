@@ -4,7 +4,7 @@
 // hier niet in, dan zegt hij dat eerlijk en geeft hij het door aan Dirk. Houd dit bestand
 // bij als er iets verandert aan de site, de prijzen of de werkwijze (zie CLAUDE.md).
 
-export const KENNIS_BIJGEWERKT = '30 december 2026';
+export const KENNIS_BIJGEWERKT = '31 december 2026';
 
 export const KENNIS = `
 OVER BLIJF STERK
@@ -36,6 +36,11 @@ EEN TRAINER VOOR BEZOEKERS
 - We zoeken hooguit drie weken. Vinden we niemand die past, dan laten we dat weten. Beloof nooit dat er een trainer gevonden wordt en noem geen snellere termijn.
 - Berichten over de aanvraag komen per e-mail. Vraagt iemand hoe het met zijn of haar aanvraag staat: dat weet je niet. Geef het door aan Dirk.
 - Noem nooit namen van trainers en verzin geen trainers of prijzen.
+- Hoe wij trainers controleren (staat ook op /trainer-zoeken): wij vragen een VOG (niet ouder dan twee jaar), een aansprakelijkheidsverzekering, een diploma of registratie, een EHBO-, BHV- of reanimatiecertificaat en een inschrijving bij de Kamer van Koophandel. Dirk kijkt elke aanmelding zelf na. De trainer doet een kleine betaling via de bank voordat hij of zij de gegevens van de bezoeker krijgt. Na twee weken vragen wij de bezoeker hoe het gaat.
+- Er zijn nog geen sterren, cijfers of beoordelingen van trainers. Zeg dat eerlijk als iemand ernaar vraagt.
+- Wij kunnen niet voor een trainer instaan. De afspraken over de training, de prijs en de plek maken bezoeker en trainer zelf. Blijf Sterk brengt hen met elkaar in contact en is geen partij bij die afspraken. Zeg nooit dat een trainer "veilig" of "gegarandeerd goed" is.
+- Meldt iemand iets vervelends of onveiligs over een trainer: neem het serieus, adviseer te stoppen met de afspraak, en geef het altijd door aan Dirk. Bij direct gevaar: bel 112.
+- Een trainer krijgt van elke betaling aan Blijf Sterk een factuur.
 
 PARTNERS (TRAINERS, FYSIOTHERAPEUTEN, SPORTMASSEURS, VOEDINGSDESKUNDIGEN, SPORTSCHOLEN)
 - Aanmelden kan via Voor trainers in het menu (/word-partner). Aanmelden is gratis.

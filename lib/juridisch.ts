@@ -7,7 +7,17 @@ export const ONDERNEMING = {
   kvk: '', // 8 cijfers
   adres: '', // straat + huisnummer, postcode + plaats
   email: 'info@blijfsterk.nl',
+  // Voor facturen aan partners. Zonder KvK-nummer, adres en btw-keuze wordt er
+  // geen factuur gemaakt of verstuurd (zie lib/factuur.ts).
+  btwNummer: '', // bijv. 'NL001234567B01'. Leeg laten bij de kleineondernemersregeling.
+  // Is Blijf Sterk vrijgesteld van btw (kleineondernemersregeling)? Dan true, en
+  // staat er geen btw op de factuur. Laten bevestigen door de boekhouder.
+  btwVrijgesteld: false,
 };
+
+// Btw-tarief op facturen aan partners. De bedragen die een partner betaalt zijn
+// inclusief btw; de factuur rekent terug naar het bedrag zonder btw.
+export const BTW_PERCENTAGE = 21;
 
 // Datum van de laatste versie van de voorwaarden en de privacyverklaring.
 // Bij elke inhoudelijke wijziging aanpassen.
