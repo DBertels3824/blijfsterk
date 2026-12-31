@@ -94,6 +94,26 @@ export default function TrainerZoeken() {
         </div>
       </section>
 
+      {/* Wat kost een trainer? Richtprijzen (bronnen: Trustoo, Coachway, Knab; opgezocht 31 dec 2026).
+          Het bedrag voor een groepje is een voorbeeld, geen marktcijfer. De zin over rechten laten nalopen door de jurist. */}
+      <section id="kosten" style={{ maxWidth: 620, margin: '0 auto', padding: '36px 24px 0', scrollMarginTop: 90 }}>
+        <div style={{ background: '#FFFFFF', border: '1px solid #F3E4C8', borderRadius: 24, padding: '24px 22px' }}>
+          <h2 style={{ fontSize: 24, margin: 0 }}>Wat kost een trainer?</h2>
+          <p style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.6, color: '#2B1B0E' }}>
+            Dat verschilt per trainer en per plaats. Reken voor een uur alleen met een trainer op ongeveer{' '}
+            <strong>€ 40 tot € 90</strong>. Train je met een paar anderen, dan deel je de kosten: vaak rond{' '}
+            <strong>€ 25 per persoon</strong>.
+          </p>
+          <p style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.6, color: '#2B1B0E' }}>
+            Samen trainen is niet alleen goedkoper. Het is ook gezelliger, en je slaat minder snel een keer over.
+          </p>
+          <p style={{ margin: '12px 0 0', fontSize: 16, lineHeight: 1.55, color: '#6F5A48' }}>
+            Dit zijn richtprijzen. Je kunt er geen rechten aan ontlenen. Elke trainer bepaalt zelf zijn prijs;
+            die bespreek je bij de kennismaking.
+          </p>
+        </div>
+      </section>
+
       <section id="aanvragen" style={{ maxWidth: 620, margin: '0 auto', padding: '36px 24px 24px' }}>
         <AanvraagFormulier />
         <p style={{ margin: '14px 0 0', fontSize: 16, textAlign: 'center' }}>
