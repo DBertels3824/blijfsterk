@@ -90,6 +90,12 @@ export default function Home() {
           </span>
         </h1>
 
+        {/* De eye-opener, direct onder de kop. Bron en toelichting staan bij "Waar je het voor doet". */}
+        <p style={{ fontSize: "clamp(17px, 2vw, 20px)", color: "#4A3624", margin: "16px auto 0", maxWidth: 760, lineHeight: 1.45 }}>
+          Wist je dat je vanaf ongeveer je 40e spiermassa verliest als je niet traint?
+          Grofweg <strong style={{ color: "#B34500" }}>5 tot 10 procent per tien jaar</strong>.
+        </p>
+
         <img className="bs-hero-strook" src="/hero-photo.jpg" alt="Fitte 55-plussers tijdens krachttraining in het park" />
 
         <div style={{ marginTop: 28 }}>
@@ -127,11 +133,11 @@ export default function Home() {
         {/* Cijfer uit de overzichtsstudie van Mitchell e.a. (2012): ongeveer 0,4 tot 1 procent per jaar.
             Bewust voorzichtig geformuleerd; andere bronnen noemen hogere getallen. Laten nalopen door fysio/arts. */}
         <p style={{ fontSize: "clamp(17px, 2vw, 20px)", color: "#4A3624", margin: "14px auto 0", maxWidth: 820, lineHeight: 1.55 }}>
-          Vanaf ongeveer je 40e verlies je spiermassa als je niet traint: grofweg <strong>5 tot 10 procent per tien jaar</strong>.
-          Na je 70e gaat het sneller. Het goede nieuws: met trainen bouw je op elke leeftijd weer spieren op.
+          Zonder training verlies je elk jaar een beetje spiermassa, en na je 70e gaat dat sneller.
+          Het goede nieuws: met trainen bouw je op elke leeftijd weer spieren op.
         </p>
         <p style={{ fontSize: 15, color: "#6F5A48", margin: "8px 0 0" }}>
-          Bron:{" "}
+          Bron van de cijfers:{" "}
           <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3429036/" target="_blank" rel="noopener noreferrer" style={{ color: "#B34500", fontWeight: 600 }}>
             overzicht van onderzoek naar spieren en leeftijd (Mitchell e.a., 2012)
           </a>
