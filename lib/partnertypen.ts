@@ -65,6 +65,10 @@ export const VOG_AANVRAGEN_URL = 'https://www.justis.nl/producten/verklaring-omt
 export const VOG_IN_AANVRAAG_SLEUTEL = 'vog_in_aanvraag';
 export const VOG_IN_AANVRAAG_REDEN = 'VOG is in aanvraag (nog niet ontvangen)';
 
+// Akkoord op de voorwaarden en de privacyverklaring bij het aanmelden. De server legt
+// vast wanneer, en bij welke versie van de teksten; dat komt bij de antwoorden te staan.
+export const AKKOORD_SLEUTEL = 'akkoord_voorwaarden';
+
 const VOG: DocumentRegel = { sleutel: 'vog', label: 'Verklaring Omtrent het Gedrag (VOG), niet ouder dan 2 jaar', verplicht: true };
 const VERZEKERING: DocumentRegel = { sleutel: 'verzekering', label: 'Polisblad bedrijfs- of beroepsaansprakelijkheidsverzekering', verplicht: true };
 const EHBO: DocumentRegel = { sleutel: 'ehbo', label: 'EHBO-, BHV- of reanimatiecertificaat', verplicht: true };

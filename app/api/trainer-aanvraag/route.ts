@@ -2,13 +2,24 @@ import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { SITE_URL, emailGeldig, stuurMail } from '@/lib/email';
 import { POSTVAK_EMAIL } from '@/lib/admin';
+import {
+  MAX_AANVRAGEN_PER_DAG,
+  MAX_AANVRAGEN_PER_UUR,
+  TE_DRUK_MELDING,
+  TE_SNEL_MELDING,
+  TE_VAAK_MELDING,
+  ipHash,
+  teSnelIngevuld,
+} from '@/lib/bezoeker-rem';
 import { VORMEN, bevestigingOnderwerp, bevestigingTekst, type AanvraagVorm } from '@/lib/trainer-aanvragen';
 
 export const dynamic = 'force-dynamic';
 
 // Een bezoeker vraagt een trainer aan (formulier op /trainer-zoeken, zonder account).
-// 1. De aanvraag wordt opgeslagen met de gewone bezoekerssleutel: de regels in de
-//    database (RLS) bepalen wat mag.
+// 1. De aanvraag wordt opgeslagen met de serversleutel. Bezoekers mogen niet meer
+//    rechtstreeks in de tabel schrijven (sql/robot-bescherming.sql): alles loopt via
+//    deze route, zodat de controles tegen robots niet te omzeilen zijn.
+//    Lokaal ontbreekt de serversleutel: daar werkt het formulier dus niet.
 // 2. Daarna gaat er een bevestiging per mail naar de bezoeker, met alles wat is ingevuld.
 //    Lukt de mail niet (bijvoorbeeld omdat de maildienst nog niet is ingesteld), dan is
 //    de aanvraag toch binnen. Dirk kan de bevestiging dan zelf sturen vanaf de beheerpagina.
@@ -38,8 +49,40 @@ export async function POST(req: Request) {
     return NextResponse.json({ fout: 'Zet een vinkje bij de toestemming. Zonder kunnen we niet voor je zoeken.' }, { status: 400 });
   }
 
-  const bezoeker = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-  const { error } = await bezoeker.from('trainer_aanvragen').insert({
+  if (teSnelIngevuld(body.duur)) {
+    return NextResponse.json({ fout: TE_SNEL_MELDING }, { status: 429 });
+  }
+
+  const sleutel = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!sleutel) {
+    return NextResponse.json({ fout: 'Het formulier werkt alleen op de echte site, niet op de proefserver.' }, { status: 503 });
+  }
+  const service = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, sleutel, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+
+  // Rem per bezoeker en een noodrem op het totaal.
+  const hash = ipHash(req);
+  const uurGeleden = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const dagGeleden = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+  const [perBezoeker, perDag] = await Promise.all([
+    service.from('trainer_aanvragen').select('*', { count: 'exact', head: true }).eq('ip_hash', hash).gte('created_at', uurGeleden),
+    service.from('trainer_aanvragen').select('*', { count: 'exact', head: true }).gte('created_at', dagGeleden),
+  ]);
+  if (perBezoeker.error || perDag.error) {
+    console.error('Trainer-aanvraag: limiet controleren mislukt:', perBezoeker.error?.message || perDag.error?.message);
+    return NextResponse.json({ fout: 'Het versturen lukte niet. Probeer het nog eens.' }, { status: 500 });
+  }
+  if ((perBezoeker.count || 0) >= MAX_AANVRAGEN_PER_UUR) {
+    return NextResponse.json({ fout: TE_VAAK_MELDING }, { status: 429 });
+  }
+  if ((perDag.count || 0) >= MAX_AANVRAGEN_PER_DAG) {
+    console.error('Trainer-aanvraag: noodrem per dag bereikt.');
+    return NextResponse.json({ fout: TE_DRUK_MELDING }, { status: 429 });
+  }
+
+  const { error } = await service.from('trainer_aanvragen').insert({
+    ip_hash: hash,
     naam,
     plaats,
     vorm,
@@ -53,12 +96,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ fout: 'Het versturen lukte niet. Probeer het nog eens.' }, { status: 500 });
   }
 
-  // De bevestiging. Zonder serversleutel (lokaal) slaan we dit over.
+  // De bevestiging.
   let mail = false;
-  const sleutel = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (sleutel) {
+  {
     try {
-      const service = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, sleutel);
       // Rem tegen misbruik: hooguit 2 bevestigingen per adres per dag. Anders kan iemand
       // via dit formulier een ander bestoken met mail.
       const sinds = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();

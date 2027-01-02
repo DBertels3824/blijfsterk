@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { isPartnerType, PARTNERTYPEN } from '@/lib/partnertypen';
+import { AKKOORD_SLEUTEL, isPartnerType, PARTNERTYPEN } from '@/lib/partnertypen';
+import { JURIDISCH_VERSIE } from '@/lib/juridisch';
 import { maakPartnerRij } from '@/lib/partners';
 import { beoordeel, DOCUMENTEN, MAX_BESTAND_BYTES, TOEGESTANE_BESTANDEN, type DocumentSleutel } from '@/lib/toetsing';
 
@@ -39,6 +40,17 @@ export async function POST(req: Request) {
   if (!naam || !email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     return NextResponse.json({ fout: 'Vul in ieder geval je naam en een geldig e-mailadres in.' }, { status: 400 });
   }
+
+  // Zonder akkoord op de voorwaarden en de privacyverklaring geen aanmelding.
+  // De server legt zelf vast wanneer en bij welke versie; wat de browser hierover stuurt telt niet.
+  if (tekst('akkoord') !== 'ja') {
+    return NextResponse.json(
+      { fout: 'Vink aan dat je akkoord gaat met de voorwaarden en de privacyverklaring.' },
+      { status: 400 },
+    );
+  }
+  const vandaag = new Date().toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Amsterdam' });
+  antwoorden = { ...antwoorden, [AKKOORD_SLEUTEL]: `Ja, op ${vandaag}. Versie voorwaarden: ${JURIDISCH_VERSIE}.` };
 
   const service = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!);
 

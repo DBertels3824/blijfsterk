@@ -52,6 +52,10 @@ export default function WinkelPagina() {
   const [verstuurd, setVerstuurd] = useState(false);
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState('');
+  // Onzichtbaar veld: een mens laat het leeg, een spamrobot vult het in.
+  const [website, setWebsite] = useState('');
+  // Moment waarop de pagina verscheen. Een robot verstuurt binnen een tel; een mens niet.
+  const [gestart] = useState(() => Date.now());
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
@@ -68,14 +72,24 @@ export default function WinkelPagina() {
     }
     setBezig(true);
     setFout('');
-    const { error } = await supabase.from('product_interesse').insert({
-      naam,
-      email,
-      product: product.naam,
-    });
+    // De server slaat de interesse op (met controles tegen robots).
+    let gelukt = false;
+    let melding = '';
+    try {
+      const res = await fetch('/api/winkel-interesse', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ naam, email, product: product.naam, website, duur: Date.now() - gestart }),
+      });
+      const data = await res.json().catch(() => ({}));
+      gelukt = res.ok && data.ok === true;
+      melding = data.fout || '';
+    } catch {
+      gelukt = false;
+    }
     setBezig(false);
-    if (error) {
-      setFout('Er ging iets mis. Probeer het nog eens.');
+    if (!gelukt) {
+      setFout(melding || 'Er ging iets mis. Probeer het nog eens.');
       return;
     }
     setVerstuurd(true);
@@ -219,6 +233,13 @@ export default function WinkelPagina() {
                 boxSizing: 'border-box',
               }}
             />
+
+            <div aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, overflow: 'hidden' }}>
+              <label>
+                Laat dit veld leeg
+                <input type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+              </label>
+            </div>
 
             {fout && (
               <p style={{ color: '#B3261E', marginTop: 12, fontSize: 15.5, fontWeight: 600 }}>{fout}</p>

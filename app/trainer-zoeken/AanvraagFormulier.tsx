@@ -36,6 +36,8 @@ export default function AanvraagFormulier() {
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState('');
   const [verstuurd, setVerstuurd] = useState(false);
+  // Moment waarop het formulier verscheen. Een robot verstuurt binnen een tel; een mens niet.
+  const [gestart] = useState(() => Date.now());
 
   const versturen = async (e: FormEvent) => {
     e.preventDefault();
@@ -60,7 +62,7 @@ export default function AanvraagFormulier() {
       const res = await fetch('/api/trainer-aanvraag', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ naam, plaats, vorm, wens, email, telefoon, website, toestemming: true }),
+        body: JSON.stringify({ naam, plaats, vorm, wens, email, telefoon, website, toestemming: true, duur: Date.now() - gestart }),
       });
       const data = await res.json().catch(() => ({}));
       gelukt = res.ok && data.ok === true;

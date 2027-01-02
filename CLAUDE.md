@@ -124,6 +124,13 @@ Uitgewerkt in `claude/`. Hier alleen de kern.
 - **Agents (alleen ontwerp, niets gebouwd):** workflow voorgelegd aan Dirk: intake-agent, zoek-agent, voorstel-agent, opvolg-agent. Geld, controle van trainers en vrijgeven van contactgegevens blijven vaste code of Dirk. Dirk keurt de voorstellen en de factuur van het vervolg goed. Mogelijk vijfde agent voor werving. Wacht op akkoord van Dirk.
 - Werkwijze: laat een nieuwe opzet eerst in de chat zien; bouw pas na akkoord van Dirk.
 
+## Robots en akkoord van de trainer (2 jan 2027, lokaal, nog niet gepusht)
+- **Akkoord trainer:** `/api/partner/aanmelden` weigert een aanmelding zonder akkoord op voorwaarden en privacy en legt datum en versie vast in `antwoorden` (`AKKOORD_SLEUTEL` in `lib/partnertypen.ts`); zichtbaar op `/admin/aanmeldingen`. Niet getest met een echte aanmelding.
+- **Robots:** aanvragen en winkel-interesse lopen alleen nog via de server (`/api/trainer-aanvraag`, nieuw `/api/winkel-interesse`) met de serversleutel. Regels in `lib/bezoeker-rem.ts`: lokveld, formulier moet minstens 2 tellen open staan (`duur`), hooguit 3 aanvragen per uur per bezoeker (kolom `ip_hash`), noodrem per dag. **Lokaal werken beide formulieren niet meer** (serversleutel ontbreekt; melding 503).
+- **Database, `sql/robot-bescherming.sql`:** deel 1 (kolom `ip_hash`) is uitgevoerd op 2 jan 2027. **Deel 2 (bezoekers mogen niet meer rechtstreeks schrijven) is NOG NIET uitgevoerd:** pas doen nadat Dirk de nieuwe code heeft gepusht en de deploy op "Ready" staat, anders stoppen de formulieren op de live site. Tot dan staat de directe weg nog open.
+- Dirk kan zelf de bot-bescherming van Vercel aanzetten (Firewall). Geen captcha: bewaard als laatste middel.
+- **Agents:** Dirk wil de flows samen vaststellen aan de hand van een schema met banen (klant, agent, trainer, Dirk); stap voor stap doorlopen, daarna pas de opzet per agent.
+
 ## Openstaand (stand 11 nov 2026)
 **Eerst, voor het platform echt draait**
 - Commit + push van alle openstaande wijzigingen (o.a. `/api/coach`-afscherming); daarna controleren: `curl -X POST https://www.blijfsterk.nl/api/coach` zonder token moet 401 geven en de coach moet nog antwoorden.

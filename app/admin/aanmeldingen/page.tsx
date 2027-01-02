@@ -39,6 +39,7 @@ function vraagLabel(type: string, sleutel: string): string {
     if (vraag) return vraag.kort;
   }
   if (sleutel === 'vog_in_aanvraag') return 'VOG in aanvraag';
+  if (sleutel === 'akkoord_voorwaarden') return 'Akkoord voorwaarden en privacy';
   return sleutel;
 }
 

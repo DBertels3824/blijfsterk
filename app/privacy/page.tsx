@@ -67,6 +67,7 @@ export default function PrivacyPagina() {
         <li style={lijstItem}>Of je alleen wilt trainen of in een kleine groep.</li>
         <li style={lijstItem}>Wat je graag wilt bereiken, als je dat wilt vertellen.</li>
       </ul>
+      <p style={alinea}>Bij je aanvraag bewaren we ook een versleutelde afkorting van je IP-adres. Daarmee houden we robots tegen die het formulier misbruiken. Je IP-adres zelf bewaren we niet.</p>
       <p style={alinea}>Vertel in je aanvraag liever niets over je gezondheid. Dat bespreek je beter met de trainer zelf. Schrijf je er toch iets over, dan gebruiken we dat alleen om een passende trainer te zoeken.</p>
 
       <h3 style={kop3}>3.2 Wat we ermee doen</h3>

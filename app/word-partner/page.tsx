@@ -130,6 +130,7 @@ export default function WordPartner() {
     form.set('registratienummer', cfg.registratie ? registratienummer : '');
     form.set('partnernummer', partnernummer);
     form.set('bedrijfswebsite', valstrik);
+    form.set('akkoord', akkoord ? 'ja' : '');
     form.set(
       'antwoorden',
       JSON.stringify(vogInAanvraag && !bestanden.vog ? { ...antwoorden, [VOG_IN_AANVRAAG_SLEUTEL]: 'Ja' } : antwoorden),
