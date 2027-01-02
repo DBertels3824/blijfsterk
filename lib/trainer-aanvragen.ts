@@ -24,6 +24,7 @@ export type TrainerAanvraag = {
   created_at: string;
   naam: string;
   email: string;
+  // Wordt sinds 2 jan 2027 niet meer gevraagd; oude aanvragen kunnen het nog hebben.
   telefoon: string | null;
   plaats: string;
   vorm: AanvraagVorm;
@@ -53,7 +54,7 @@ export function bevestigingOnderwerp(): string {
 }
 
 export function bevestigingTekst(
-  a: Pick<TrainerAanvraag, 'naam' | 'plaats' | 'vorm' | 'wens' | 'email' | 'telefoon'>,
+  a: Pick<TrainerAanvraag, 'naam' | 'plaats' | 'vorm' | 'wens' | 'email'>,
   siteUrl: string,
 ): string {
   const regels = [
@@ -62,7 +63,6 @@ export function bevestigingTekst(
     `Hoe wil je trainen: ${vormLabel(a.vorm)}`,
     `Wat wil je bereiken: ${a.wens || 'niet ingevuld'}`,
     `E-mailadres: ${a.email}`,
-    `Telefoon: ${a.telefoon || 'niet ingevuld'}`,
   ];
   return [
     `Beste ${a.naam},`,

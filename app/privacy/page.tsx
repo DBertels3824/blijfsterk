@@ -62,7 +62,6 @@ export default function PrivacyPagina() {
       <h3 style={kop3}>3.1 Wat we van je vragen</h3>
       <ul style={lijst}>
         <li style={lijstItem}>Je naam en je e-mailadres.</li>
-        <li style={lijstItem}>Je telefoonnummer, als je dat wilt invullen.</li>
         <li style={lijstItem}>Je woonplaats.</li>
         <li style={lijstItem}>Of je alleen wilt trainen of in een kleine groep.</li>
         <li style={lijstItem}>Wat je graag wilt bereiken, als je dat wilt vertellen.</li>

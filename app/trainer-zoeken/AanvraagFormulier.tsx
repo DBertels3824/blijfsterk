@@ -29,7 +29,6 @@ export default function AanvraagFormulier() {
   const [vorm, setVorm] = useState<AanvraagVorm>('weet_niet');
   const [wens, setWens] = useState('');
   const [email, setEmail] = useState('');
-  const [telefoon, setTelefoon] = useState('');
   const [toestemming, setToestemming] = useState(false);
   // Onzichtbaar veld: een mens laat het leeg, een spamrobot vult het in.
   const [website, setWebsite] = useState('');
@@ -62,7 +61,7 @@ export default function AanvraagFormulier() {
       const res = await fetch('/api/trainer-aanvraag', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ naam, plaats, vorm, wens, email, telefoon, website, toestemming: true, duur: Date.now() - gestart }),
+        body: JSON.stringify({ naam, plaats, vorm, wens, email, website, toestemming: true, duur: Date.now() - gestart }),
       });
       const data = await res.json().catch(() => ({}));
       gelukt = res.ok && data.ok === true;
@@ -184,14 +183,10 @@ export default function AanvraagFormulier() {
 
       <label style={label}>
         Je e-mailadres
-        <span style={hulp}>Hier sturen we de voorstellen naartoe.</span>
+        <span style={hulp}>Hier sturen we de voorstellen naartoe. Kijk ook eens bij je ongewenste mail.</span>
         <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" maxLength={200} style={veld} />
       </label>
 
-      <label style={label}>
-        Je telefoonnummer (mag je leeg laten)
-        <input type="tel" value={telefoon} onChange={(e) => setTelefoon(e.target.value)} autoComplete="tel" maxLength={40} style={veld} />
-      </label>
 
       <div aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, overflow: 'hidden' }}>
         <label>

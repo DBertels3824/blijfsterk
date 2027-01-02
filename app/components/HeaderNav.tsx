@@ -35,6 +35,7 @@ const ADMIN_LINKS = [
   { href: '/admin/kandidaten', label: 'Trainers uitnodigen' },
   { href: '/admin/betalingen', label: 'Betalingen' },
   { href: '/admin/klantenservice', label: 'Klantenservice' },
+  { href: '/admin/socials', label: 'Socials' },
 ];
 
 const PARTNER_LINKS: Record<string, { href: string; label: string }> = {

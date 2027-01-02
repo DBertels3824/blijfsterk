@@ -36,7 +36,6 @@ export async function POST(req: Request) {
   const plaats = tekst(body.plaats, 120);
   const email = tekst(body.email, 200).toLowerCase();
   const wens = tekst(body.wens, 1500);
-  const telefoon = tekst(body.telefoon, 40);
   const vorm = (VORMEN.some((v) => v.waarde === body.vorm) ? body.vorm : 'weet_niet') as AanvraagVorm;
 
   if (!naam || !plaats || !email) {
@@ -88,7 +87,6 @@ export async function POST(req: Request) {
     vorm,
     wens: wens || null,
     email,
-    telefoon: telefoon || null,
     toestemming: true,
   });
   if (error) {
@@ -114,7 +112,7 @@ export async function POST(req: Request) {
         const uitkomst = await stuurMail(service, {
           aan: email,
           onderwerp: bevestigingOnderwerp(),
-          tekst: bevestigingTekst({ naam, plaats, vorm, wens: wens || null, email, telefoon: telefoon || null }, SITE_URL),
+          tekst: bevestigingTekst({ naam, plaats, vorm, wens: wens || null, email }, SITE_URL),
           soort: 'melding',
           kopieAan: POSTVAK_EMAIL,
         });

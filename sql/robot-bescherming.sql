@@ -12,7 +12,7 @@ create index if not exists trainer_aanvragen_ip_hash_idx
 -- DEEL 2: de directe weg dicht. Bezoekers kunnen niet meer zelf in de tabellen
 -- schrijven; alles loopt via /api/trainer-aanvraag en /api/winkel-interesse
 -- (serversleutel). De beheerder houdt lezen en bijwerken.
--- STAND: NOG NIET UITGEVOERD. Pas na de push van de nieuwe code.
+-- STAND: uitgevoerd in Supabase op 2 jan 2027, na de push (migratie robot_bescherming_directe_weg_dicht).
 revoke all on public.trainer_aanvragen from anon, authenticated;
 grant select, update on public.trainer_aanvragen to authenticated;
 grant all on public.trainer_aanvragen to service_role;
