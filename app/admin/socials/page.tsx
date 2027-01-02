@@ -5,17 +5,58 @@ import type { CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { ADMIN_EMAIL } from '@/lib/admin';
-import { PLEKKEN, PLEK_NAAM, SOORT_NAAM, type Plek, type SocialBericht } from '@/lib/feitenbank';
+import { PLEKKEN, PLEK_NAAM, SOORT_NAAM, WEEKMIX, medischRisico, type BerichtSoort, type Plek, type SocialBericht } from '@/lib/feitenbank';
+import type { PlekStand } from '@/lib/socials-plaatsen';
 
 // Het weekplan voor de socials. De weekplanner (AI) maakt zeven berichten als voorstel.
 // Dirk past aan, keurt goed en plaatst zelf. Er wordt niets vanzelf geplaatst.
-// Het plan staat alleen in deze browser (nog geen tabel in de database).
+// Het plan staat in de database (tabel social_berichten), zodat de dagelijkse taak
+// goedgekeurde berichten kan plaatsen zodra de socials gekoppeld zijn.
 
-type Regel = SocialBericht & { goedgekeurd: boolean };
-type Plan = { gemaakt: string; berichten: Regel[] };
+type Status = 'concept' | 'goedgekeurd' | 'geplaatst' | 'deels_geplaatst' | 'mislukt';
+type Regel = {
+  id: string;
+  created_at: string;
+  plan_id: string;
+  dag: string;
+  soort: BerichtSoort;
+  tekst: string;
+  bron: string | null;
+  bijschrift: Record<Plek, string>;
+  wat_dirk_doet: string | null;
+  let_op: string | null;
+  plaatsen_op: string | null;
+  status: Status;
+  plaatsing: Partial<Record<Plek, PlekStand>>;
+};
 
-const PLAN_SLEUTEL = 'bs-socials-weekplan';
-const GEBRUIKT_SLEUTEL = 'bs-socials-gebruikt';
+const STATUS_NAAM: Record<Status, string> = {
+  concept: 'Nog niet goedgekeurd',
+  goedgekeurd: 'Goedgekeurd, wacht op plaatsen',
+  geplaatst: 'Geplaatst',
+  deels_geplaatst: 'Op een deel van de plekken geplaatst',
+  mislukt: 'Plaatsen is mislukt',
+};
+const STAND_NAAM: Record<PlekStand['stand'], string> = {
+  geplaatst: 'geplaatst',
+  mislukt: 'mislukt',
+  niet_gekoppeld: 'nog niet gekoppeld',
+};
+
+const volgorde = (dag: string) => WEEKMIX.findIndex((w) => w.dag === dag);
+
+// De datum van de eerstvolgende maandag plus een aantal dagen, als jjjj-mm-dd.
+function datumVanaf(maandag: Date, dagen: number): string {
+  const d = new Date(maandag);
+  d.setDate(d.getDate() + dagen);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function volgendeMaandag(): Date {
+  const d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
+  return d;
+}
 
 const kaart: CSSProperties = { background: '#FFFFFF', border: '2px solid #F3E4C8', borderRadius: 20, padding: 20 };
 const knop: CSSProperties = {
@@ -28,22 +69,6 @@ const veld: CSSProperties = {
   borderRadius: 12, border: '2px solid #F3E4C8', color: '#2B1B0E', background: '#FFFDF8', resize: 'vertical',
 };
 const hulp: CSSProperties = { color: '#6F5A48', fontSize: 15 };
-
-function lees<T>(sleutel: string, anders: T): T {
-  try {
-    const ruw = localStorage.getItem(sleutel);
-    return ruw ? (JSON.parse(ruw) as T) : anders;
-  } catch {
-    return anders;
-  }
-}
-function bewaar(sleutel: string, waarde: unknown) {
-  try {
-    localStorage.setItem(sleutel, JSON.stringify(waarde));
-  } catch {
-    // Geen opslag in deze browser: het plan blijft dan alleen op het scherm staan.
-  }
-}
 
 // Het plaatje in de huisstijl. De code tekent het; er komt geen beeld-AI aan te pas.
 async function maakPlaatje(tekst: string, bron: string | null): Promise<string> {
@@ -110,12 +135,24 @@ async function maakPlaatje(tekst: string, bron: string | null): Promise<string> 
 export default function SocialsAdmin() {
   const router = useRouter();
   const [toegestaan, setToegestaan] = useState<boolean | null>(null);
-  const [plan, setPlan] = useState<Plan | null>(null);
+  const [plan, setPlan] = useState<Regel[] | null>(null);
   const [thema, setThema] = useState('');
   const [bezig, setBezig] = useState(false);
   const [fout, setFout] = useState('');
   const [geweigerd, setGeweigerd] = useState<string[]>([]);
   const [gekopieerd, setGekopieerd] = useState('');
+
+  // Haalt het nieuwste weekplan op.
+  const laadPlan = async () => {
+    const { data, error } = await supabase.from('social_berichten').select('*').order('created_at', { ascending: false }).limit(60);
+    if (error) {
+      setFout('Het weekplan ophalen lukte niet.');
+      return;
+    }
+    const rijen = (data || []) as Regel[];
+    const nieuwste = rijen[0]?.plan_id;
+    setPlan(nieuwste ? rijen.filter((r) => r.plan_id === nieuwste).sort((x, y) => volgorde(x.dag) - volgorde(y.dag)) : null);
+  };
 
   useEffect(() => {
     const laad = async () => {
@@ -123,46 +160,76 @@ export default function SocialsAdmin() {
       if (!user) return router.push('/login');
       if (user.email !== ADMIN_EMAIL) return router.push('/dashboard');
       setToegestaan(true);
-      setPlan(lees<Plan | null>(PLAN_SLEUTEL, null));
+      await laadPlan();
     };
     laad();
   }, [router]);
 
-  const zetPlan = (nieuw: Plan) => {
-    setPlan(nieuw);
-    bewaar(PLAN_SLEUTEL, nieuw);
+  // Past het scherm aan. Opslaan gebeurt apart (bij het verlaten van een veld).
+  const wijzig = (i: number, stuk: Partial<Regel>) => {
+    setPlan((oud) => (oud ? oud.map((b, n) => (n === i ? { ...b, ...stuk } : b)) : oud));
   };
 
-  const wijzig = (i: number, stuk: Partial<Regel>) => {
-    if (!plan) return;
-    const berichten = plan.berichten.map((b, n) => (n === i ? { ...b, ...stuk } : b));
-    zetPlan({ ...plan, berichten });
-    // Wat is goedgekeurd, onthouden we: zo valt een volgend weekplan niet in herhaling.
-    const gebruikt = new Set(lees<string[]>(GEBRUIKT_SLEUTEL, []));
-    for (const b of berichten) if (b.goedgekeurd) gebruikt.add(b.tekst);
-    bewaar(GEBRUIKT_SLEUTEL, [...gebruikt].slice(-40));
+  const slaOp = async (b: Regel, stuk: Partial<Regel>) => {
+    const { error } = await supabase.from('social_berichten').update(stuk).eq('id', b.id);
+    if (error) setFout('Opslaan lukte niet. Probeer het nog eens.');
+  };
+
+  // Na het aanpassen van een tekst kijkt de code opnieuw naar woorden die op een medische belofte wijzen.
+  const slaTekstOp = async (i: number) => {
+    const b = plan?.[i];
+    if (!b) return;
+    const let_op = medischRisico([b.tekst, ...PLEKKEN.map((p) => b.bijschrift[p] || '')].join(' ')) || null;
+    wijzig(i, { let_op });
+    await slaOp(b, { tekst: b.tekst, bijschrift: b.bijschrift, let_op });
+  };
+
+  const keurGoed = async (i: number, aan: boolean) => {
+    const b = plan?.[i];
+    if (!b) return;
+    if (aan && !b.plaatsen_op) {
+      setFout('Kies eerst een dag waarop het bericht geplaatst moet worden.');
+      return;
+    }
+    const status: Status = aan ? 'goedgekeurd' : 'concept';
+    wijzig(i, { status });
+    await slaOp(b, { status });
   };
 
   const maakPlan = async () => {
-    if (plan && !window.confirm('Er staat al een weekplan. Een nieuw plan vervangt het. Doorgaan?')) return;
+    if (plan && !window.confirm('Er staat al een weekplan. Je krijgt een nieuw plan te zien; het oude blijft bewaard en goedgekeurde berichten daaruit worden nog geplaatst. Doorgaan?')) return;
     setBezig(true);
     setFout('');
     setGeweigerd([]);
     try {
+      const { data: eerder } = await supabase.from('social_berichten').select('tekst').neq('status', 'concept').order('created_at', { ascending: false }).limit(40);
       const { data: { session } } = await supabase.auth.getSession();
       const res = await fetch('/api/socials/weekplan', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session?.access_token || ''}` },
-        body: JSON.stringify({ thema, alGebruikt: lees<string[]>(GEBRUIKT_SLEUTEL, []) }),
+        body: JSON.stringify({ thema, alGebruikt: (eerder || []).map((e) => e.tekst) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
         setFout(data.fout || 'Het weekplan maken lukte niet. Probeer het nog eens.');
       } else {
-        zetPlan({
-          gemaakt: new Date().toISOString(),
-          berichten: (data.berichten as SocialBericht[]).map((b) => ({ ...b, goedgekeurd: false })),
-        });
+        const plan_id = crypto.randomUUID();
+        const maandag = volgendeMaandag();
+        const rijen = (data.berichten as SocialBericht[]).map((b) => ({
+          plan_id,
+          dag: b.dag,
+          soort: b.soort,
+          tekst: b.tekst,
+          feit_id: b.feitId,
+          bron: b.bron,
+          bijschrift: b.bijschrift,
+          wat_dirk_doet: b.watDirkDoet,
+          let_op: b.letOp,
+          plaatsen_op: datumVanaf(maandag, Math.max(0, volgorde(b.dag))),
+        }));
+        const { error } = await supabase.from('social_berichten').insert(rijen);
+        if (error) setFout('Het weekplan is gemaakt, maar opslaan lukte niet. Probeer het nog eens.');
+        else await laadPlan();
         setGeweigerd(data.geweigerd || []);
       }
     } catch {
@@ -196,14 +263,15 @@ export default function SocialsAdmin() {
   if (toegestaan === null) return <p style={{ padding: 24 }}>Laden...</p>;
   if (!toegestaan) return null;
 
-  const aantalGoed = plan ? plan.berichten.filter((b) => b.goedgekeurd).length : 0;
+  const aantalGoed = plan ? plan.filter((b) => b.status !== 'concept').length : 0;
 
   return (
     <div style={{ maxWidth: 860, margin: '0 auto', padding: '24px 20px 80px' }}>
       <h1 style={{ fontSize: 28, margin: '0 0 6px' }}>Socials: het weekplan</h1>
       <p style={{ ...hulp, fontSize: 16, margin: '0 0 20px' }}>
         Alleen zichtbaar voor jou. De weekplanner maakt zeven berichten als voorstel. Jij past aan, keurt goed en plaatst
-        zelf. Er gaat niets vanzelf de deur uit.
+        zelf. Vanzelf plaatsen kan pas als Facebook, Instagram en LinkedIn gekoppeld zijn. Dat is nog niet zo: tot dan
+        gaat er niets de deur uit en gebruik je de kopieerknoppen.
       </p>
 
       <div style={kaart}>
@@ -228,27 +296,29 @@ export default function SocialsAdmin() {
         )}
       </div>
 
-      {plan && (
+      {plan && plan.length > 0 && (
         <>
           <p style={{ ...hulp, margin: '22px 0 12px' }}>
-            Gemaakt op {new Date(plan.gemaakt).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}.{' '}
-            {aantalGoed} van {plan.berichten.length} goedgekeurd. Dit plan staat alleen in deze browser.
+            Gemaakt op {new Date(plan[0].created_at).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' })}.{' '}
+            {aantalGoed} van {plan.length} goedgekeurd.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-            {plan.berichten.map((b, i) => (
-              <section key={b.dag} style={{ ...kaart, borderColor: b.goedgekeurd ? '#17705A' : '#F3E4C8' }}>
+            {plan.map((b, i) => {
+              const vast = b.status === 'geplaatst';
+              return (
+              <section key={b.id} style={{ ...kaart, borderColor: b.status === 'concept' ? '#F3E4C8' : b.status === 'mislukt' ? '#B3261E' : '#17705A' }}>
                 <h2 style={{ fontSize: 21, margin: 0 }}>{b.dag}</h2>
                 <p style={{ ...hulp, margin: '2px 0 14px' }}>{SOORT_NAAM[b.soort]}</p>
 
-                {b.letOp && (
+                {b.let_op && (
                   <p role="alert" style={{ background: '#FFF1D6', border: '2px solid #9E5A18', borderRadius: 12, padding: '10px 14px', color: '#9E5A18', fontWeight: 600, margin: '0 0 14px' }}>
-                    Let op. {b.letOp}
+                    Let op. {b.let_op}
                   </p>
                 )}
-                {b.watDirkDoet && (
+                {b.wat_dirk_doet && (
                   <p style={{ background: '#FFF8EE', borderRadius: 12, padding: '10px 14px', margin: '0 0 14px' }}>
-                    <strong>Dit moet jij regelen:</strong> {b.watDirkDoet}
+                    <strong>Dit moet jij regelen:</strong> {b.wat_dirk_doet}
                   </p>
                 )}
 
@@ -276,19 +346,21 @@ export default function SocialsAdmin() {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                     <label style={{ fontWeight: 700 }}>
                       Tekst op het plaatje
-                      <textarea value={b.tekst} maxLength={110} rows={3} onChange={(e) => wijzig(i, { tekst: e.target.value })} style={{ ...veld, marginTop: 6 }} />
+                      <textarea value={b.tekst} maxLength={110} rows={3} disabled={vast} onChange={(e) => wijzig(i, { tekst: e.target.value })} onBlur={() => slaTekstOp(i)} style={{ ...veld, marginTop: 6 }} />
                     </label>
                     {PLEKKEN.map((plek: Plek) => (
                       <label key={plek} style={{ fontWeight: 700 }}>
                         Bijschrift {PLEK_NAAM[plek]}
                         <textarea
-                          value={b.bijschrift[plek]}
+                          value={b.bijschrift[plek] || ''}
                           rows={4}
                           maxLength={700}
+                          disabled={vast}
                           onChange={(e) => wijzig(i, { bijschrift: { ...b.bijschrift, [plek]: e.target.value } })}
+                          onBlur={() => slaTekstOp(i)}
                           style={{ ...veld, marginTop: 6 }}
                         />
-                        <button type="button" onClick={() => kopieer(b.bijschrift[plek], `${b.dag}-${plek}`)} style={{ ...knopLicht, marginTop: 6, fontSize: 16 }}>
+                        <button type="button" onClick={() => kopieer(b.bijschrift[plek] || '', `${b.dag}-${plek}`)} style={{ ...knopLicht, marginTop: 6, fontSize: 16 }}>
                           {gekopieerd === `${b.dag}-${plek}` ? 'Gekopieerd' : `Kopieer voor ${PLEK_NAAM[plek]}`}
                         </button>
                       </label>
@@ -296,12 +368,36 @@ export default function SocialsAdmin() {
                   </div>
                 </div>
 
-                <label style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 16, minHeight: 52, fontWeight: 700, cursor: 'pointer' }}>
-                  <input type="checkbox" checked={b.goedgekeurd} onChange={(e) => wijzig(i, { goedgekeurd: e.target.checked })} style={{ width: 26, height: 26 }} />
-                  Goedgekeurd
-                </label>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '12px 28px', marginTop: 16 }}>
+                  <label style={{ fontWeight: 700 }}>
+                    Plaatsen op
+                    <input
+                      type="date"
+                      value={b.plaatsen_op || ''}
+                      disabled={vast}
+                      onChange={(e) => {
+                        const plaatsen_op = e.target.value || null;
+                        wijzig(i, { plaatsen_op });
+                        slaOp(b, { plaatsen_op });
+                      }}
+                      style={{ ...veld, width: 'auto', minHeight: 52, marginLeft: 10 }}
+                    />
+                  </label>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 52, fontWeight: 700, cursor: vast ? 'default' : 'pointer' }}>
+                    <input type="checkbox" checked={b.status !== 'concept'} disabled={vast} onChange={(e) => keurGoed(i, e.target.checked)} style={{ width: 26, height: 26 }} />
+                    Goedgekeurd
+                  </label>
+                </div>
+                <p style={{ ...hulp, margin: '10px 0 0' }}>
+                  Stand: {STATUS_NAAM[b.status]}.
+                  {PLEKKEN.filter((p) => b.plaatsing?.[p]).map((p) => {
+                    const st = b.plaatsing[p]!;
+                    return ` ${PLEK_NAAM[p]}: ${STAND_NAAM[st.stand]}${st.melding ? ` (${st.melding})` : ''}.`;
+                  })}
+                </p>
               </section>
-            ))}
+              );
+            })}
           </div>
         </>
       )}
