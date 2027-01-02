@@ -9,7 +9,7 @@ import { MAX_VOORSTELLEN, ZOEKTIJD_WEKEN } from '@/lib/trainer-aanvragen';
 export const metadata: Metadata = {
   title: 'Vind een trainer bij jou in de buurt | Blijf Sterk',
   description:
-    'Vertel waar je woont en wat je wilt. Wij zoeken een trainer bij jou in de buurt die past bij 55-plussers. Alleen of in een kleine groep. Aanvragen kost niets.',
+    'Vertel waar je woont en wat je wilt. Wij zoeken een trainer bij jou in de buurt die past bij 45-plussers. Alleen of in een kleine groep. Aanvragen kost niets.',
 };
 
 

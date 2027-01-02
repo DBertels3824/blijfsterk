@@ -4,7 +4,7 @@ import { artikelPad, artikelenPerCategorie } from "@/lib/artikelen";
 
 export const metadata: Metadata = {
   title: "Artikelen | Blijf Sterk",
-  description: "Artikelen van Blijf Sterk over sterk blijven na je 55e.",
+  description: "Artikelen van Blijf Sterk over sterk blijven na je 45e.",
 };
 
 // Maakt van een categorienaam een anker voor in de link, bv. "Botten en balans" → "botten-en-balans".

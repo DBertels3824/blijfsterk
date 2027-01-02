@@ -62,7 +62,7 @@ export default function Home() {
           Grofweg <strong style={{ color: "#B34500" }}>5 tot 10 procent per tien jaar</strong>.
         </p>
 
-        <img className="bs-hero-strook" src="/hero-photo.jpg" alt="Fitte 55-plussers tijdens krachttraining in het park" />
+        <img className="bs-hero-strook" src="/hero-photo.jpg" alt="Fitte mensen tijdens krachttraining in het park" />
 
         {/* Direct onder de foto: het merk als antwoord, vlak boven de knop. Het hart tilt zichzelf op en klopt rustig. */}
         <p className="bs-kop-merk" style={{ color: "#2B1B0E", fontSize: "clamp(21px, 3.7vw, 37px)", fontWeight: 800, lineHeight: 1.25, margin: "24px 0 0" }}>

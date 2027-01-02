@@ -73,7 +73,7 @@ const VOG: DocumentRegel = { sleutel: 'vog', label: 'Verklaring Omtrent het Gedr
 const VERZEKERING: DocumentRegel = { sleutel: 'verzekering', label: 'Polisblad bedrijfs- of beroepsaansprakelijkheidsverzekering', verplicht: true };
 const EHBO: DocumentRegel = { sleutel: 'ehbo', label: 'EHBO-, BHV- of reanimatiecertificaat', verplicht: true };
 
-const ERVARING_VRAAG = (tekst: string): Vraag => ({ sleutel: 'ervaring_55plus', kort: 'Ervaring met 55-plussers', label: tekst, type: 'text', verplicht: true });
+const ERVARING_VRAAG = (tekst: string): Vraag => ({ sleutel: 'ervaring_55plus', kort: 'Ervaring met 45-plussers', label: tekst, type: 'text', verplicht: true });
 const MOTIVATIE: Vraag = { sleutel: 'motivatie', kort: 'Motivatie', label: 'Waarom wil je je aansluiten bij Blijf Sterk?', type: 'textarea' };
 // Eigen veld voor de website: zo kan Dirk bij het beoordelen meteen kijken wie het is.
 export const WEBSITE_SLEUTEL = 'website';
@@ -96,7 +96,7 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
     beroep: 'personal trainer',
     naamLabel: 'Naam',
     plaatsLabel: 'Plaats / werkgebied',
-    specialisatie: 'Personal trainer 55+',
+    specialisatie: 'Personal trainer 45+',
     voorwaardenHref: '/voorwaarden/trainers',
     voorwaardenLabel: 'voorwaarden voor trainers',
     registratie: {
@@ -108,7 +108,7 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
     documenten: [VOG, VERZEKERING, EHBO, DIPLOMA_OF_REGISTRATIE],
     handmatigeControle: null,
     vragen: [
-      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met het trainen van 55-plussers?'),
+      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met het trainen van 45-plussers?'),
       { sleutel: 'diplomas', kort: "Diploma's / certificeringen", label: "Welke relevante diploma's of certificeringen heb je? (bijv. CIOS, fysiotherapie, Senior Fitness)", type: 'textarea', verplicht: true },
       EHBO_VRAAG,
       { sleutel: 'gezondheidsbeperkingen', kort: 'Omgang met gezondheidsbeperkingen', label: 'Hoe ga je om met deelnemers met gezondheidsbeperkingen, zoals hartklachten, artrose of evenwichtsproblemen?', type: 'textarea', verplicht: true },
@@ -146,7 +146,7 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
     // Dirk kijkt het nummer zelf na voordat iemand zichtbaar wordt.
     handmatigeControle: 'we controleren je BIG-registratie in het BIG-register',
     vragen: [
-      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met het behandelen of begeleiden van 55-plussers?'),
+      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met het behandelen of begeleiden van 45-plussers?'),
       { sleutel: 'werkveld', kort: 'Specialisatie / werkveld', label: 'Wat is je specialisatie of werkveld? (bijv. geriatrie, valpreventie, orthopedie, hartrevalidatie)', type: 'textarea', verplicht: true },
       { sleutel: 'locatie', kort: 'Locatie', label: 'Waar ontvang je cliënten? (eigen praktijk, aan huis, in een sportschool of anders)', type: 'text', verplicht: true },
       { sleutel: 'aanpak', kort: 'Aanpak', label: 'Hoe wil je gebruikers van Blijf Sterk helpen? Bijvoorbeeld met een intake, een traject, oefeningen op maat of advies thuis.', type: 'textarea', verplicht: true },
@@ -178,9 +178,9 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
     documenten: [VOG, VERZEKERING, EHBO, DIPLOMA_OF_REGISTRATIE],
     handmatigeControle: null,
     vragen: [
-      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met het masseren of behandelen van 55-plussers?'),
+      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met het masseren of behandelen van 45-plussers?'),
       { sleutel: 'diplomas', kort: "Opleidingen / certificaten", label: 'Welke opleiding(en) of certificaten heb je? (bijv. sportmassage, medische massage)', type: 'textarea', verplicht: true },
-      { sleutel: 'aanpak', kort: 'Aanbod', label: 'Welke vormen van massage of behandeling bied je aan 55-plussers aan?', type: 'textarea', verplicht: true },
+      { sleutel: 'aanpak', kort: 'Aanbod', label: 'Welke vormen van massage of behandeling bied je aan 45-plussers aan?', type: 'textarea', verplicht: true },
       { sleutel: 'gezondheidsbeperkingen', kort: 'Wanneer niet masseren / doorverwijzen', label: 'Wanneer masseer je niet, en wanneer verwijs je door naar een huisarts of fysiotherapeut? (denk aan hartklachten, trombose, osteoporose of bloedverdunners)', type: 'textarea', verplicht: true },
       { sleutel: 'locatie', kort: 'Locatie', label: 'Waar ontvang je cliënten? (eigen praktijk, aan huis of anders)', type: 'text', verplicht: true },
       EHBO_VRAAG,
@@ -211,9 +211,9 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
     documenten: [VOG, VERZEKERING, DIPLOMA_OF_REGISTRATIE],
     handmatigeControle: null,
     vragen: [
-      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met voedingsadvies aan 55-plussers?'),
+      ERVARING_VRAAG('Hoeveel jaar ervaring heb je met voedingsadvies aan 45-plussers?'),
       { sleutel: 'diplomas', kort: 'Opleiding / titel', label: 'Wat is je opleiding en welke titel voer je? (bijv. diëtist, voedingsdeskundige, gezondheidscoach)', type: 'textarea', verplicht: true },
-      { sleutel: 'aanpak', kort: 'Aanpak', label: 'Hoe begeleid je 55-plussers? Bijvoorbeeld bij eiwitinname, spiermassa, afvallen of ondergewicht.', type: 'textarea', verplicht: true },
+      { sleutel: 'aanpak', kort: 'Aanpak', label: 'Hoe begeleid je 45-plussers? Bijvoorbeeld bij eiwitinname, spiermassa, afvallen of ondergewicht.', type: 'textarea', verplicht: true },
       { sleutel: 'gezondheidsbeperkingen', kort: 'Omgang met gezondheidsbeperkingen', label: 'Hoe ga je om met deelnemers met diabetes, nierproblemen of medicijngebruik, en wanneer verwijs je door naar een huisarts of diëtist?', type: 'textarea', verplicht: true },
       { sleutel: 'producten', kort: 'Verkoop van producten', label: 'Verkoop je supplementen of andere producten aan cliënten? Zo ja, welke, en hoe maak je duidelijk wat je er zelf aan verdient?', type: 'textarea', verplicht: true },
       { sleutel: 'locatie', kort: 'Locatie', label: 'Werk je op locatie, aan huis of online?', type: 'text', verplicht: true },
@@ -238,8 +238,8 @@ export const PARTNERTYPEN: Record<PartnerType, PartnerTypeConfig> = {
     documenten: [VOG, VERZEKERING, EHBO],
     handmatigeControle: null,
     vragen: [
-      { sleutel: 'toegankelijkheid', kort: 'Toegankelijkheid', label: 'Is de sportschool goed toegankelijk voor 55-plussers (gelijkvloers of lift, geen hoge drempels)?', type: 'ja-nee', verplicht: true },
-      { sleutel: 'aangepaste_begeleiding', kort: 'Aangepaste begeleiding/apparatuur', label: 'Bieden jullie aangepaste apparatuur of begeleiding voor 55-plussers?', type: 'textarea', verplicht: true },
+      { sleutel: 'toegankelijkheid', kort: 'Toegankelijkheid', label: 'Is de sportschool goed toegankelijk voor 45-plussers (gelijkvloers of lift, geen hoge drempels)?', type: 'ja-nee', verplicht: true },
+      { sleutel: 'aangepaste_begeleiding', kort: 'Aangepaste begeleiding/apparatuur', label: 'Bieden jullie aangepaste apparatuur of begeleiding voor 45-plussers?', type: 'textarea', verplicht: true },
       { sleutel: 'ehbo_aanwezig', kort: 'EHBO/BHV aanwezig', label: 'Is er tijdens openingstijden personeel met EHBO/BHV aanwezig?', type: 'ja-nee', verplicht: true },
       { sleutel: 'rustige_lessen', kort: 'Rustige lessen voor senioren', label: 'Bieden jullie rustige of aangepaste groepslessen aan buiten de spits, gericht op senioren?', type: 'textarea', verplicht: true },
       { sleutel: 'verzekering', kort: 'Aansprakelijkheidsverzekering', label: 'Beschikt de sportschool over een aansprakelijkheidsverzekering?', type: 'ja-nee', verplicht: true },

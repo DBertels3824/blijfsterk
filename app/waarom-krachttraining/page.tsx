@@ -55,7 +55,7 @@ export default function WaaromKrachttrainingPagina() {
       terugHref="/artikelen"
       terugLabel="← Alle artikelen"
       titel="Waarom krachttraining zo goed voor je is"
-      intro="Krachttraining is niet iets voor jonge mensen in de sportschool. Juist na je 55e levert het je het meeste op. Hieronder staat op een rij wat wetenschappelijk onderzoek hierover laat zien."
+      intro="Krachttraining is niet iets voor jonge mensen in de sportschool. Juist na je 45e levert het je het meeste op. Hieronder staat op een rij wat wetenschappelijk onderzoek hierover laat zien."
       ctaTitel="Zelf ervaren wat krachttraining voor je doet?"
       ctaTekst="Begin vandaag met een rustige oefening voor thuis. Gratis en zonder account."
     >

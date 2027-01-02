@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Blijf Sterk",
-  description: "Sterk blijven na je 55e: rustige oefeningen voor thuis, een weekschema en artikelen. Gratis en zonder account.",
+  description: "Sterk blijven na je 45e: rustige oefeningen voor thuis, een weekschema en artikelen. Gratis en zonder account.",
   manifest: "/manifest.json",
   icons: {
     icon: "/icons/favicon-32.png",

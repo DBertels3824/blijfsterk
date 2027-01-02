@@ -37,12 +37,12 @@ export default function VoorwaardenSportscholen() {
     <JuridischePagina
       label="Voorwaarden voor sportscholen"
       titel="Afspraken voor sportscholen"
-      intro="Dit zijn de afspraken voor sportscholen en vergelijkbare locaties die 55-plussers willen verwelkomen. Aanmelden is gratis. Na toelating betaal je eenmalig een klein inschrijfgeld, en daarna alleen als Blijf Sterk je een nieuwe klant oplevert."
+      intro="Dit zijn de afspraken voor sportscholen en vergelijkbare locaties die 45-plussers willen verwelkomen. Aanmelden is gratis. Na toelating betaal je eenmalig een klein inschrijfgeld, en daarna alleen als Blijf Sterk je een nieuwe klant oplevert."
     >
       <Inhoudsopgave items={HOOFDSTUKKEN} />
 
       <h2 id="wie" style={kop2}>1. Wie wij zijn en voor wie dit is</h2>
-      <p style={alinea}>Blijf Sterk is een platform voor mensen van 55 jaar en ouder die thuis sterk, beweeglijk en zelfstandig willen blijven. Het platform wordt aangeboden door:</p>
+      <p style={alinea}>Blijf Sterk is een platform voor mensen van 45 jaar en ouder die thuis sterk, beweeglijk en zelfstandig willen blijven. Het platform wordt aangeboden door:</p>
       <ul style={lijst}>
         {bedrijfsregels.map((r) => <li key={r} style={lijstItem}>{r}</li>)}
       </ul>
@@ -63,7 +63,7 @@ export default function VoorwaardenSportscholen() {
 
       <h2 id="locatie" style={kop2}>3. Locatie en veiligheid</h2>
       <ul style={lijst}>
-        <li style={lijstItem}>De locatie is goed toegankelijk voor 55-plussers: gelijkvloers of met lift, zonder hoge drempels, met een toegankelijk toilet.</li>
+        <li style={lijstItem}>De locatie is goed toegankelijk voor 45-plussers: gelijkvloers of met lift, zonder hoge drempels, met een toegankelijk toilet.</li>
         <li style={lijstItem}>Tijdens openingstijden is er iemand aanwezig met een geldig EHBO- of BHV-diploma, en er is een AED of een duidelijke afspraak voor de snelste hulp.</li>
         <li style={lijstItem}>De apparatuur wordt onderhouden en is veilig te gebruiken. Nieuwe leden krijgen een uitleg of intake voordat ze zelfstandig trainen.</li>
         <li style={lijstItem}>Jullie zijn verantwoordelijk voor de veiligheid van de locatie en de apparatuur.</li>

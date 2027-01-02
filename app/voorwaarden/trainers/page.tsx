@@ -40,7 +40,7 @@ export default function VoorwaardenTrainers() {
       <Inhoudsopgave items={HOOFDSTUKKEN} />
 
       <h2 id="wie" style={kop2}>1. Wie wij zijn en voor wie dit is</h2>
-      <p style={alinea}>Blijf Sterk is een platform voor mensen van 55 jaar en ouder die thuis sterk, beweeglijk en zelfstandig willen blijven. Het platform wordt aangeboden door:</p>
+      <p style={alinea}>Blijf Sterk is een platform voor mensen van 45 jaar en ouder die thuis sterk, beweeglijk en zelfstandig willen blijven. Het platform wordt aangeboden door:</p>
       <ul style={lijst}>
         {bedrijfsregels.map((r) => <li key={r} style={lijstItem}>{r}</li>)}
       </ul>

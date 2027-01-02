@@ -12,7 +12,7 @@ export default function VoorWiePagina() {
     <InfoPagina
       label="Voor wie is dit?"
       titel="Herken je jezelf hierin?"
-      intro="Blijf Sterk is er voor iedereen van 55 jaar en ouder die sterker wil worden of blijven. Geen sportschool nodig, geen ervaring nodig."
+      intro="Blijf Sterk is er voor iedereen van 45 jaar en ouder die sterker wil worden of blijven. Geen sportschool nodig, geen ervaring nodig."
       ctaTitel="Herken je jezelf?"
       ctaTekst="Dan is dit het moment. Begin vandaag met een rustige oefening."
     >

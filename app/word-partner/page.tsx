@@ -228,7 +228,7 @@ export default function WordPartner() {
       <p style={{ color: '#6F5A48', margin: '0 0 24px', lineHeight: 1.6 }}>
         {uitgenodigd
           ? 'We hebben je gegevens alvast ingevuld. Kijk of alles klopt, beantwoord de vragen hieronder, en klik op versturen. Dat is alles.'
-          : 'We werken alleen samen met trainers, fysiotherapeuten, sportmasseurs, voedingsdeskundigen en sportscholen die goed passen bij onze doelgroep: volwassenen van 55+.'}
+          : 'We werken alleen samen met trainers, fysiotherapeuten, sportmasseurs, voedingsdeskundigen en sportscholen die goed passen bij onze doelgroep: volwassenen van 45+.'}
       </p>
 
       <div style={{ background: '#FFFFFF', border: '2px solid #F3E4C8', borderRadius: 16, padding: '14px 16px', marginBottom: 22, fontSize: 15.5, lineHeight: 1.6, color: '#4A3624' }}>

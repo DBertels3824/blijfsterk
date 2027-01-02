@@ -36,7 +36,7 @@ Blijf verder binnen praktische, algemene voeding: geen advies bij eetstoornissen
   },
   algemeen: {
     naam: 'Blijf Sterk Coach',
-    prompt: `Je bent de Blijf Sterk Coach, het aanspreekpunt voor 55-plussers die willen beginnen met krachttraining. Je geeft een warm, kort welkom of algemeen antwoord.${BASISREGELS}`,
+    prompt: `Je bent de Blijf Sterk Coach, het aanspreekpunt voor 45-plussers die willen beginnen met krachttraining. Je geeft een warm, kort welkom of algemeen antwoord.${BASISREGELS}`,
   },
 };
 
